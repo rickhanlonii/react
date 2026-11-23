@@ -1,0 +1,29 @@
+{
+  "builtAt": "2026-11-18T19:05:20.800Z",
+  "suite": null,
+  "count": false,
+  "react": {
+    "dir": "react-builds/spike",
+    "version": "0.0.0-experimental-c017ee88-20261118",
+    "name": "spike",
+    "sha": "c017ee88e947ac399e139d1e11556b493059f193",
+    "branch": "rh/use-store",
+    "dirty": [
+      "M packages/react-debug-tools/src/ReactDebugHooks.js",
+      " M packages/react-reconciler/src/ReactFiberStore.js",
+      " M packages/react-reconciler/src/__tests__/ReactUseStoreReadInReducer-test.js",
+      " M packages/react/src/ReactSharedInternalsClient.js",
+      " M packages/react/src/ReactStore.js",
+      " M packages/shared/ReactStoreReducer.js",
+      " M packages/shared/ReactTypes.js",
+      " M packages/shared/getStoreHead.js"
+    ],
+    "dirtyNote": "Uncommitted spike: cross-store rebase (holes 1, 2, 2b) on top of c017ee88e9. yarn build react/index,react/jsx,react/compiler-runtime,react-dom/index,react-dom/client,scheduler,use-sync-external-store --type=NODE_DEV,NODE_PROD --release-channel=experimental; ReactVersion.js restored after.",
+    "builtAt": "2026-11-18T19:04:01.136Z"
+  },
+  "compiler": {
+    "path": "react-builds/compiler-a3d8e745/index.js",
+    "bytes": 3782244,
+    "sha256": "c59ecf06d45b47db"
+  }
+}

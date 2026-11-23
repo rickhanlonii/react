@@ -1,0 +1,8 @@
+{
+  "name": "spike-base",
+  "sha": "f49b18f008",
+  "branch": "rh/spike-base (worktree)",
+  "dirty": [],
+  "dirtyNote": "Review fixes, before the use(store)-in-reducer spike. Same yarn build command as react-builds/spike; ReactVersion.js restored after.",
+  "builtAt": "2026-11-18T19:05:01.913Z"
+}

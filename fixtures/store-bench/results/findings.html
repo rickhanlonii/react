@@ -1,0 +1,47 @@
+<p class="sub">Why each scenario comes out the way it does. The numbers are in the scoreboard above and the charts below; the work counts come from the counting build.</p>
+
+<div class="grid g2">
+<div class="card">
+<h3 style="margin-top:0">Selection: the selectors' best case</h3>
+<p>Every row reads the selected id, and only 2 rows change.</p>
+<ul>
+<li><strong>Selectors:</strong> about 5 selectors per row run on every update (about 5,000 at N=1k), and 2 rows re-render.</li>
+<li><strong>use(store):</strong> all N Rows re-render. Each re-reads its stores from a per-root cache (computed once per render, not per component), compares its 8 memoized values, and 998 of 1,000 return the cached element.</li>
+<li><strong>The same-element bailout</strong> (a flagged reconciler change) makes that last step cheap: a component that returns the exact element it rendered last time skips reconciling its child. With it, a bailed-out Row costs less than five selector calls; without it, they're about even.</li>
+<li><strong>Without the compiler</strong> every Row re-renders <code>RowView</code> too, and use(store) loses badly. This scenario is why the compiler is required.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Entity edit: cost scales with the change</h3>
+<p>One entity changes.</p>
+<ul>
+<li>With a store per entity, use(store) re-renders one row and runs nothing else. Selector libraries run every row's selectors to find that row, so the gap grows linearly with N.</li>
+<li><strong>The control:</strong> <code>zustand-granular</code> (a Zustand store per entity) comes within about 10–25% of use(store). So this win comes from granular stores, which are the natural way to write use(store), and which keep working with transitions.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Conditional reads: what selectors can't do</h3>
+<p>1% of rows are expanded and read a frequently updated value.</p>
+<ul>
+<li><strong>Inline:</strong> <code>use(s.details)</code> inside <code>if (expanded)</code>, so only the 10 expanded rows subscribe. The selector libraries render the same 10 rows, but also run every row's selectors, because hooks can't be conditional. Identical renders, about 5,000 extra selector calls: the cost of selectors, isolated.</li>
+<li><strong>Child component</strong> (the standard workaround) doesn't help selector libraries: the other selectors in every row still run on every dispatch.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Typing during a transition</h3>
+<p>Keystrokes while 10k expensive rows re-filter.</p>
+<ul>
+<li>use(store) updates are lane-aware, so the list re-filters in a transition and the input stays responsive.</li>
+<li>useSyncExternalStore renders external-store updates synchronously even inside <code>startTransition</code>, so Redux and Zustand block on the whole re-filter.</li>
+<li><code>useDeferredValue</code> is their idiomatic workaround and removes most of that tail (see the typing table under "More scenarios"); use(store) gets it without restructuring.</li>
+</ul>
+</div>
+</div>
+
+<div class="grid g3">
+<div class="card"><h3 style="margin-top:0">Derived data (filter)</h3><p>Half the rows change. Selector libraries re-run their filter selectors in every row; use(store) re-renders the rows and the compiler memoizes the derivation per row. Compiled context is close here, since it does the same re-render with one read per row.</p></div>
+<div class="card"><h3 style="margin-top:0">List changes</h3><p>Adding or removing a row re-renders the list in every variant; the selector libraries also pay for every row's selectors on each dispatch.</p></div>
+<div class="card"><h3 style="margin-top:0">Memory and mount</h3><p>use(store) keeps one small read list and one subscription per component, with no per-read hook slot. It uses less memory per row than the selector libraries and somewhat more than context; see the table below.</p></div>
+</div>
+
+<p class="muted">Every final number comes from load-gated, interleaved restarts on the final build (<code>react-builds/final</code>); any run where the machine's load spiked was discarded and re-run.</p>

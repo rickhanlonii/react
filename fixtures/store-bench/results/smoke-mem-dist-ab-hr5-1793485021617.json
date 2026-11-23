@@ -1,0 +1,93 @@
+{
+ "env": {
+  "date": "2026-10-31T22:16:57.814Z",
+  "mode": "smoke",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": null,
+  "iterations": 100,
+  "warmup": 30,
+  "restarts": 1
+ },
+ "results": [
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 12.100000023841858,
+   "bytes": 3396576,
+   "bytesPerRow": 3396.576
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 12.600000023841858,
+   "bytes": 2996072,
+   "bytesPerRow": 2996.072
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 19.099999964237213,
+   "bytes": 9019892,
+   "bytesPerRow": 9019.892
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 14.199999988079071,
+   "bytes": 5665328,
+   "bytesPerRow": 5665.328
+  },
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 61.10000002384186,
+   "bytes": 28915360,
+   "bytesPerRow": 2891.536
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 58.10000002384186,
+   "bytes": 24867336,
+   "bytesPerRow": 2486.7336
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 124.59999996423721,
+   "bytes": 84508344,
+   "bytesPerRow": 8450.8344
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 76.39999997615814,
+   "bytes": 51435572,
+   "bytesPerRow": 5143.5572
+  }
+ ]
+}

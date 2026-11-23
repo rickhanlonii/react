@@ -1,0 +1,399 @@
+{
+ "env": {
+  "date": "2026-10-31T04:47:14.133Z",
+  "mode": "full",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": null,
+  "iterations": 200,
+  "warmup": 50,
+  "restarts": 1
+ },
+ "results": [
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 4.9000000059604645,
+   "bytes": 695648,
+   "bytesPerRow": 6956.48
+  },
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 5.9000000059604645,
+   "bytes": 762316,
+   "bytesPerRow": 7623.16
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 5.0999999940395355,
+   "bytes": 648424,
+   "bytesPerRow": 6484.24
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 4.899999976158142,
+   "bytes": 713716,
+   "bytesPerRow": 7137.16
+  },
+  {
+   "kind": "memory",
+   "variant": "context",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 4.699999988079071,
+   "bytes": 560632,
+   "bytesPerRow": 5606.32
+  },
+  {
+   "kind": "memory",
+   "variant": "context",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 5.300000011920929,
+   "bytes": 626096,
+   "bytesPerRow": 6260.96
+  },
+  {
+   "kind": "memory",
+   "variant": "context-split",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 4.899999976158142,
+   "bytes": 589272,
+   "bytesPerRow": 5892.72
+  },
+  {
+   "kind": "memory",
+   "variant": "context-split",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 5.0999999940395355,
+   "bytes": 660344,
+   "bytesPerRow": 6603.44
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 7.0999999940395355,
+   "bytes": 1293456,
+   "bytesPerRow": 12934.56
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 7.300000011920929,
+   "bytes": 1364308,
+   "bytesPerRow": 13643.08
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 15.900000005960464,
+   "bytes": 899968,
+   "bytesPerRow": 8999.68
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 5.5999999940395355,
+   "bytes": 966236,
+   "bytesPerRow": 9662.36
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand-granular",
+   "compiler": false,
+   "n": 100,
+   "mountMs": 5.9000000059604645,
+   "bytes": 926680,
+   "bytesPerRow": 9266.8
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand-granular",
+   "compiler": true,
+   "n": 100,
+   "mountMs": 5.5,
+   "bytes": 991884,
+   "bytesPerRow": 9918.84
+  },
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 11.5,
+   "bytes": 2812788,
+   "bytesPerRow": 2812.788
+  },
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 12.900000005960464,
+   "bytes": 3339184,
+   "bytesPerRow": 3339.184
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 10.900000005960464,
+   "bytes": 2467572,
+   "bytesPerRow": 2467.572
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 12.299999982118607,
+   "bytes": 2985396,
+   "bytesPerRow": 2985.396
+  },
+  {
+   "kind": "memory",
+   "variant": "context",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 10.200000017881393,
+   "bytes": 2055172,
+   "bytesPerRow": 2055.172
+  },
+  {
+   "kind": "memory",
+   "variant": "context",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 10.800000011920929,
+   "bytes": 2622428,
+   "bytesPerRow": 2622.428
+  },
+  {
+   "kind": "memory",
+   "variant": "context-split",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 10.200000017881393,
+   "bytes": 2145620,
+   "bytesPerRow": 2145.62
+  },
+  {
+   "kind": "memory",
+   "variant": "context-split",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 11.300000011920929,
+   "bytes": 2713800,
+   "bytesPerRow": 2713.8
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 24.599999994039536,
+   "bytes": 8450416,
+   "bytesPerRow": 8450.416
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 20.400000005960464,
+   "bytes": 9015564,
+   "bytesPerRow": 9015.564
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 13.300000011920929,
+   "bytes": 5101976,
+   "bytesPerRow": 5101.976
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 14.599999994039536,
+   "bytes": 5661248,
+   "bytesPerRow": 5661.248
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand-granular",
+   "compiler": false,
+   "n": 1000,
+   "mountMs": 13.599999994039536,
+   "bytes": 5303964,
+   "bytesPerRow": 5303.964
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand-granular",
+   "compiler": true,
+   "n": 1000,
+   "mountMs": 15.5,
+   "bytes": 5847048,
+   "bytesPerRow": 5847.048
+  },
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 57.900000005960464,
+   "bytes": 23330444,
+   "bytesPerRow": 2333.0444
+  },
+  {
+   "kind": "memory",
+   "variant": "store",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 61,
+   "bytes": 28492696,
+   "bytesPerRow": 2849.2696
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 51.79999998211861,
+   "bytes": 19762976,
+   "bytesPerRow": 1976.2976
+  },
+  {
+   "kind": "memory",
+   "variant": "store-single",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 55.80000001192093,
+   "bytes": 24856724,
+   "bytesPerRow": 2485.6724
+  },
+  {
+   "kind": "memory",
+   "variant": "context",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 52.900000005960464,
+   "bytes": 16198668,
+   "bytesPerRow": 1619.8668
+  },
+  {
+   "kind": "memory",
+   "variant": "context",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 52.900000005960464,
+   "bytes": 21663824,
+   "bytesPerRow": 2166.3824
+  },
+  {
+   "kind": "memory",
+   "variant": "context-split",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 51.10000002384186,
+   "bytes": 16949152,
+   "bytesPerRow": 1694.9152
+  },
+  {
+   "kind": "memory",
+   "variant": "context-split",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 53.39999997615814,
+   "bytes": 22403580,
+   "bytesPerRow": 2240.358
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 112.5,
+   "bytes": 79130628,
+   "bytesPerRow": 7913.0628
+  },
+  {
+   "kind": "memory",
+   "variant": "redux",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 112.80000001192093,
+   "bytes": 84517964,
+   "bytesPerRow": 8451.7964
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 84.2000000178814,
+   "bytes": 46030612,
+   "bytesPerRow": 4603.0612
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 98.7999999821186,
+   "bytes": 51439280,
+   "bytesPerRow": 5143.928
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand-granular",
+   "compiler": false,
+   "n": 10000,
+   "mountMs": 78.80000001192093,
+   "bytes": 48483920,
+   "bytesPerRow": 4848.392
+  },
+  {
+   "kind": "memory",
+   "variant": "zustand-granular",
+   "compiler": true,
+   "n": 10000,
+   "mountMs": 93.80000001192093,
+   "bytes": 53731608,
+   "bytesPerRow": 5373.1608
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "builtAt": "2026-11-18T19:05:19.880Z",
+  "suite": null,
+  "count": false,
+  "react": {
+    "dir": "react-builds/spike-base",
+    "version": "0.0.0-experimental-f49b18f0-20261116",
+    "name": "spike-base",
+    "sha": "f49b18f008",
+    "branch": "rh/spike-base (worktree)",
+    "dirty": [],
+    "dirtyNote": "Review fixes, before the use(store)-in-reducer spike. Same yarn build command as react-builds/spike; ReactVersion.js restored after.",
+    "builtAt": "2026-11-18T19:05:01.913Z"
+  },
+  "compiler": {
+    "path": "react-builds/compiler-a3d8e745/index.js",
+    "bytes": 3782244,
+    "sha256": "c59ecf06d45b47db"
+  }
+}

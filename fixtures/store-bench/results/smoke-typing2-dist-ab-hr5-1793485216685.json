@@ -1,0 +1,79 @@
+{
+ "env": {
+  "date": "2026-10-31T22:20:10.238Z",
+  "mode": "smoke",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": null,
+  "iterations": 100,
+  "warmup": 30,
+  "restarts": 1
+ },
+ "results": [
+  {
+   "kind": "typing",
+   "variant": "store",
+   "compiler": true,
+   "n": 10000,
+   "throttle": 4,
+   "settleMs": 1753,
+   "latencies": [
+    46.09999996423721,
+    39.39999997615814,
+    39.700000047683716,
+    37.69999998807907,
+    44.40000003576279,
+    38.30000001192093,
+    40.30000001192093,
+    37.90000003576279,
+    39.89999997615814,
+    39.5,
+    36.89999997615814,
+    38.19999998807907,
+    44.09999996423721,
+    36.19999998807907,
+    37.40000003576279,
+    36.59999996423721,
+    51,
+    40.5,
+    37.39999997615814
+   ]
+  },
+  {
+   "kind": "typing",
+   "variant": "zustand",
+   "compiler": true,
+   "n": 10000,
+   "throttle": 4,
+   "settleMs": 2507,
+   "latencies": [
+    178.30000001192093,
+    146.0999999642372,
+    72,
+    72,
+    73.5,
+    71.30000001192093,
+    100.09999996423721,
+    70.30000001192093,
+    82.80000001192093,
+    72.20000004768372,
+    70,
+    70.5,
+    70,
+    69.90000003576279,
+    66.30000001192093,
+    70.90000003576279,
+    67,
+    67.80000001192093,
+    70.30000001192093
+   ]
+  }
+ ]
+}

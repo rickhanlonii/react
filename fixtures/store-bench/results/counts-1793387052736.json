@@ -1,0 +1,693 @@
+{
+ "env": {
+  "date": "2026-10-30T19:03:43.349Z",
+  "mode": "counts",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "iterations": 0,
+  "warmup": 0,
+  "restarts": 1,
+  "browserVersion": "145.0.7632.6"
+ },
+ "results": [
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-single",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-single +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "context",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "context +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "context-split",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "context-split +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 5008
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 5003
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 5013
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 5009
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-granular",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 11
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-granular +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 7
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store",
+   "renders": 2000,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-single",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-single +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "context",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "context +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "context-split",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "context-split +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 5013
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 5003
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 5023
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 5015
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-granular",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 4021
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-granular +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 4015
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "store",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "store +compiler",
+   "renders": 1502,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "store-single",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "store-single +compiler",
+   "renders": 1502,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "context",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "context +compiler",
+   "renders": 1502,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "context-split",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "context-split +compiler",
+   "renders": 1502,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "redux",
+   "renders": 1003,
+   "rows": 501,
+   "selectors": 7510
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "redux +compiler",
+   "renders": 1003,
+   "rows": 501,
+   "selectors": 5003
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "zustand",
+   "renders": 1003,
+   "rows": 501,
+   "selectors": 10017
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "zustand +compiler",
+   "renders": 1003,
+   "rows": 501,
+   "selectors": 8013
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "zustand-granular",
+   "renders": 1003,
+   "rows": 501,
+   "selectors": 8516
+  },
+  {
+   "kind": "counts",
+   "scenario": "filter",
+   "bundle": "zustand-granular +compiler",
+   "renders": 1003,
+   "rows": 501,
+   "selectors": 7013
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "store",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "store +compiler",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "store-single",
+   "renders": 2011,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "store-single +compiler",
+   "renders": 1020,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "context",
+   "renders": 2011,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "context +compiler",
+   "renders": 1020,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "context-split",
+   "renders": 31,
+   "rows": 10,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "context-split +compiler",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "redux",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 5053
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "redux +compiler",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 5003
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "zustand",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 5103
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "zustand +compiler",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 5063
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "zustand-granular",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 4093
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-inline",
+   "bundle": "zustand-granular +compiler",
+   "renders": 30,
+   "rows": 10,
+   "selectors": 4063
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "store",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "store +compiler",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "store-single",
+   "renders": 2011,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "store-single +compiler",
+   "renders": 1010,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "context",
+   "renders": 2011,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "context +compiler",
+   "renders": 1010,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "context-split",
+   "renders": 11,
+   "rows": 0,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "context-split +compiler",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "redux",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 5023
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "redux +compiler",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 5013
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "zustand",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 5033
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "zustand +compiler",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 5033
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "zustand-granular",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 4033
+  },
+  {
+   "kind": "counts",
+   "scenario": "details-component",
+   "bundle": "zustand-granular +compiler",
+   "renders": 10,
+   "rows": 0,
+   "selectors": 4033
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "store",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "store +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "store-single",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "store-single +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "context",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "context +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "context-split",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "context-split +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "redux",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 10010
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "redux +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 5008
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "zustand",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 15014
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "zustand +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 10012
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "zustand-granular",
+   "renders": 2001,
+   "rows": 1000,
+   "selectors": 13013
+  },
+  {
+   "kind": "counts",
+   "scenario": "structure",
+   "bundle": "zustand-granular +compiler",
+   "renders": 1001,
+   "rows": 1000,
+   "selectors": 9011
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "env": {
+  "date": "2026-11-02T01:12:32.956Z",
+  "mode": "counts",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": "derived-selectors",
+  "iterations": 0,
+  "warmup": 0,
+  "restarts": 1,
+  "react": {
+   "dir": "react-builds/head",
+   "version": "0.0.0-experimental-a3d8e745-20261101",
+   "name": "head",
+   "sha": "a3d8e745a9089d82f0f928dfeb7e6c00cd171a44",
+   "branch": "rh/use-store",
+   "dirty": [],
+   "dirtyAffectsBuild": false,
+   "dirtyNote": "Built by the reviewer session from a clean tree at this sha (yarn build --type=NODE_DEV,NODE_PROD); ReactVersion.js restored after.",
+   "channel": "oss-experimental",
+   "builtAt": "2026-11-02T00:53:44.006Z",
+   "frozenAt": "2026-11-02T00:55:02.698Z",
+   "replaces": "head-e31a6640",
+   "exportsCreateStore": {
+    "dev": true,
+    "prod": true
+   },
+   "hashes": {
+    "react/cjs/react.development.js": "19c624f8050e41a9",
+    "react/cjs/react.production.js": "281151d4b70cc8e2",
+    "react-dom/cjs/react-dom-client.development.js": "2558252f548de5f1",
+    "react-dom/cjs/react-dom-client.production.js": "0a2ebf9d294a327f",
+    "scheduler/cjs/scheduler.production.js": "81891bbcdd78e398"
+   }
+  },
+  "compiler": {
+   "path": "react-builds/compiler-a3d8e745/index.js",
+   "bytes": 3782244,
+   "sha256": "c59ecf06d45b47db"
+  },
+  "loadStart": [
+   30.32470703125,
+   19.2353515625,
+   13.41943359375
+  ],
+  "loadEnd": [
+   30.76318359375,
+   19.81005859375,
+   13.7216796875
+  ],
+  "browserVersion": "145.0.7632.6"
+ },
+ "results": [
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "redux",
+   "renders": 81.55,
+   "selectors": 281.55,
+   "derivations": 53.475
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "redux +compiler",
+   "renders": 81.55,
+   "selectors": 200,
+   "derivations": 53.475
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store",
+   "renders": 148.5,
+   "selectors": 0,
+   "derivations": 118
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store +compiler",
+   "renders": 148.5,
+   "selectors": 0,
+   "derivations": 81.4
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store-derived",
+   "renders": 148.5,
+   "selectors": 0,
+   "derivations": 90
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store-derived +compiler",
+   "renders": 148.5,
+   "selectors": 0,
+   "derivations": 53.4
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store-memo",
+   "renders": 148.5,
+   "selectors": 0,
+   "derivations": 90
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store-memo +compiler",
+   "renders": 148.5,
+   "selectors": 0,
+   "derivations": 53.4
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "zustand",
+   "renders": 4.775,
+   "selectors": 209.55,
+   "derivations": 159.4
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "zustand +compiler",
+   "renders": 4.775,
+   "selectors": 209.55,
+   "derivations": 159.4
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "redux",
+   "renders": 90.22,
+   "selectors": 290.22,
+   "derivations": 58.125
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "redux +compiler",
+   "renders": 90.22,
+   "selectors": 200,
+   "derivations": 58.125
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "store",
+   "renders": 200,
+   "selectors": 0,
+   "derivations": 150
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "store +compiler",
+   "renders": 200,
+   "selectors": 0,
+   "derivations": 90
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "store-derived",
+   "renders": 200,
+   "selectors": 0,
+   "derivations": 118
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "store-derived +compiler",
+   "renders": 200,
+   "selectors": 0,
+   "derivations": 58
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "store-memo",
+   "renders": 200,
+   "selectors": 0,
+   "derivations": 118
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "store-memo +compiler",
+   "renders": 200,
+   "selectors": 0,
+   "derivations": 58
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "zustand",
+   "renders": 5.685,
+   "selectors": 211.37,
+   "derivations": 161.18
+  },
+  {
+   "kind": "counts",
+   "scenario": "score",
+   "bundle": "zustand +compiler",
+   "renders": 5.685,
+   "selectors": 211.37,
+   "derivations": 161.18
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "redux",
+   "renders": 100,
+   "selectors": 300,
+   "derivations": 68
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "redux +compiler",
+   "renders": 100,
+   "selectors": 200,
+   "derivations": 68
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "store",
+   "renders": 100,
+   "selectors": 0,
+   "derivations": 100
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "store +compiler",
+   "renders": 100,
+   "selectors": 0,
+   "derivations": 100
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "store-derived",
+   "renders": 100,
+   "selectors": 0,
+   "derivations": 68
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "store-derived +compiler",
+   "renders": 100,
+   "selectors": 0,
+   "derivations": 68
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "store-memo",
+   "renders": 100,
+   "selectors": 0,
+   "derivations": 68
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "store-memo +compiler",
+   "renders": 100,
+   "selectors": 0,
+   "derivations": 68
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "zustand",
+   "renders": 5.145,
+   "selectors": 210.29,
+   "derivations": 160.29
+  },
+  {
+   "kind": "counts",
+   "scenario": "comment",
+   "bundle": "zustand +compiler",
+   "renders": 5.145,
+   "selectors": 210.29,
+   "derivations": 160.29
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "redux",
+   "renders": 0,
+   "selectors": 200,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "redux +compiler",
+   "renders": 0,
+   "selectors": 200,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "store",
+   "renders": 0,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "store +compiler",
+   "renders": 0,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "store-derived",
+   "renders": 0,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "store-derived +compiler",
+   "renders": 0,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "store-memo",
+   "renders": 0,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "store-memo +compiler",
+   "renders": 0,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "zustand",
+   "renders": 0,
+   "selectors": 200,
+   "derivations": 150
+  },
+  {
+   "kind": "counts",
+   "scenario": "role",
+   "bundle": "zustand +compiler",
+   "renders": 0,
+   "selectors": 200,
+   "derivations": 150
+  }
+ ]
+}

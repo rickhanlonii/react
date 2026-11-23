@@ -1,0 +1,110 @@
+{
+ "env": {
+  "date": "2026-11-01T16:24:15.405Z",
+  "mode": "counts",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": "many-components-same-slice",
+  "iterations": 0,
+  "warmup": 0,
+  "restarts": 1,
+  "react": {
+   "dir": "react-builds/head",
+   "version": "0.0.0-experimental-e31a6640-20261031",
+   "name": "head",
+   "sha": "e31a6640a074659dd9fb657dea99e2b0e4b642c8",
+   "branch": "rh/use-store",
+   "dirty": [
+    "?? scripts/ponyfill-compat/"
+   ],
+   "dirtyAffectsBuild": false,
+   "dirtyNote": "Only untracked scripts/ponyfill-compat/ (not bundled). packages/shared/ReactVersion.js was build-stamped during yarn build and restored after.",
+   "channel": "oss-experimental",
+   "builtAt": "2026-11-01T15:50:03.383Z",
+   "frozenAt": "2026-11-01T16:04:36.435Z",
+   "exportsCreateStore": {
+    "dev": true,
+    "prod": true
+   },
+   "hashes": {
+    "react/cjs/react.development.js": "0b229d4de7eef1f0",
+    "react/cjs/react.production.js": "eabbcfcaccd5be66",
+    "react-dom/cjs/react-dom-client.development.js": "9bea4b57d259e63f",
+    "react-dom/cjs/react-dom-client.production.js": "0683fe79ae9ff6d8",
+    "scheduler/cjs/scheduler.production.js": "81891bbcdd78e398"
+   }
+  },
+  "compiler": {
+   "bytes": 3782244,
+   "sha256": "c59ecf06d45b47db"
+  },
+  "loadStart": [
+   8.12744140625,
+   8.62158203125,
+   12.6796875
+  ],
+  "browserVersion": "145.0.7632.6",
+  "loadEnd": [
+   7.876953125,
+   8.56103515625,
+   12.63427734375
+  ]
+ },
+ "results": [
+  {
+   "kind": "counts",
+   "scenario": "increment",
+   "bundle": "redux",
+   "renders": 5000,
+   "selectors": 10000,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "increment",
+   "bundle": "redux +compiler",
+   "renders": 5000,
+   "selectors": 5000,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "increment",
+   "bundle": "store",
+   "renders": 5000,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "increment",
+   "bundle": "store +compiler",
+   "renders": 5000,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "increment",
+   "bundle": "zustand",
+   "renders": 5000,
+   "selectors": 15000,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "increment",
+   "bundle": "zustand +compiler",
+   "renders": 5000,
+   "selectors": 15000,
+   "derivations": 0
+  }
+ ]
+}

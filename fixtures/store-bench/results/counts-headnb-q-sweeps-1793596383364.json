@@ -1,0 +1,523 @@
+{
+ "env": {
+  "date": "2026-11-02T05:12:50.969Z",
+  "mode": "counts",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": "sweeps",
+  "iterations": 0,
+  "warmup": 0,
+  "restarts": 1,
+  "react": {
+   "dir": "react-builds/head-nobailout",
+   "version": "0.0.0-experimental-a3d8e745-20261101",
+   "name": "head-nobailout",
+   "sha": "a3d8e745a9089d82f0f928dfeb7e6c00cd171a44",
+   "branch": "rh/use-store",
+   "dirty": [
+    "M packages/shared/ReactFeatureFlags.js"
+   ],
+   "dirtyAffectsBuild": true,
+   "flagChange": [
+    "-export const enableSameElementBailout = __EXPERIMENTAL__;",
+    "+export const enableSameElementBailout = false;"
+   ],
+   "dirtyNote": "Same commit as react-builds/head, with only enableSameElementBailout set to false (experimental). Built in a detached worktree with: yarn build -r=experimental --type=NODE_DEV,NODE_PROD react/index react/jsx react-dom/index react-dom/client scheduler use-sync-external-store. Versus head, only react-dom-client.* differs; react, react-dom and scheduler production bundles are byte-identical.",
+   "channel": "oss-experimental",
+   "frozenAt": "2026-11-02T01:01:32.552Z",
+   "exportsCreateStore": {
+    "dev": true,
+    "prod": true
+   },
+   "hashes": {
+    "react/cjs/react.development.js": "19c624f8050e41a9",
+    "react/cjs/react.production.js": "281151d4b70cc8e2",
+    "react-dom/cjs/react-dom-client.development.js": "ea47f013056be48e",
+    "react-dom/cjs/react-dom-client.production.js": "b5bf01ffa6727a29",
+    "scheduler/cjs/scheduler.production.js": "81891bbcdd78e398"
+   },
+   "copiedFromHead": {
+    "files": [
+     "react/cjs/react-compiler-runtime.development.js",
+     "react/cjs/react-compiler-runtime.production.js"
+    ],
+    "reason": "The partial build skipped react/compiler-runtime, which compiled bundles import. packages/react never references enableSameElementBailout, and react.production.js is byte-identical between head and head-nobailout, so these are the same bytes a rebuild would produce.",
+    "at": "2026-11-02T05:11:34.039Z"
+   },
+   "notBuilt": "Server, react-server, profiling, test-utils and unstable_testing bundles aren't in this build. The benchmarks don't load them."
+  },
+  "compiler": {
+   "path": "react-builds/compiler-a3d8e745/index.js",
+   "bytes": 3782244,
+   "sha256": "c59ecf06d45b47db"
+  },
+  "loadStart": [
+   11.10546875,
+   6.40283203125,
+   5.53564453125
+  ],
+  "loadEnd": [
+   10.4130859375,
+   6.40625,
+   5.54638671875
+  ],
+  "browserVersion": "145.0.7632.6"
+ },
+ "results": [
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c100-w8",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c100-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c90-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c75-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c50-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c100-w4 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-c100-w16 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c100-w8",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c100-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c90-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c75-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c50-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c100-w4 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "store-keyed-c100-w16 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c100-w8",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2003
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c100-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c90-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c75-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c50-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2003
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c100-w4 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "redux-c100-w16 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c100-w8",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2005
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c100-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2004
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c90-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2004
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c75-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2004
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c50-w8 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2005
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c100-w4 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2004
+  },
+  {
+   "kind": "counts",
+   "scenario": "entity",
+   "bundle": "zustand-c100-w16 +compiler",
+   "renders": 2,
+   "rows": 1,
+   "selectors": 2004
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c100-w8",
+   "renders": 2000,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c100-w8 +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c90-w8 +compiler",
+   "renders": 1102,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c75-w8 +compiler",
+   "renders": 1252,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c50-w8 +compiler",
+   "renders": 1502,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c100-w4 +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-c100-w16 +compiler",
+   "renders": 1002,
+   "rows": 1000,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c100-w8",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c100-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c90-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c75-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c50-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c100-w4 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "store-keyed-c100-w16 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c100-w8",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2005
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c100-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c90-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c75-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c50-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c100-w4 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "redux-c100-w16 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2001
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c100-w8",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2009
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c100-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2007
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c90-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2007
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c75-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2007
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c50-w8 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2007
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c100-w4 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2007
+  },
+  {
+   "kind": "counts",
+   "scenario": "selection",
+   "bundle": "zustand-c100-w16 +compiler",
+   "renders": 4,
+   "rows": 2,
+   "selectors": 2007
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "env": {
+  "date": "2026-11-02T01:12:59.038Z",
+  "mode": "counts",
+  "node": "v25.4.0",
+  "cpu": "Apple M4 Max",
+  "platform": "darwin 27.0.0",
+  "chromium": "chromium",
+  "browserPath": "/Users/rickhanlonii/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "singleProcess": true,
+  "timerInfo": {
+   "crossOriginIsolated": false
+  },
+  "suite": "deeptree-nested-hooks",
+  "iterations": 0,
+  "warmup": 0,
+  "restarts": 1,
+  "react": {
+   "dir": "react-builds/head",
+   "version": "0.0.0-experimental-a3d8e745-20261101",
+   "name": "head",
+   "sha": "a3d8e745a9089d82f0f928dfeb7e6c00cd171a44",
+   "branch": "rh/use-store",
+   "dirty": [],
+   "dirtyAffectsBuild": false,
+   "dirtyNote": "Built by the reviewer session from a clean tree at this sha (yarn build --type=NODE_DEV,NODE_PROD); ReactVersion.js restored after.",
+   "channel": "oss-experimental",
+   "builtAt": "2026-11-02T00:53:44.006Z",
+   "frozenAt": "2026-11-02T00:55:02.698Z",
+   "replaces": "head-e31a6640",
+   "exportsCreateStore": {
+    "dev": true,
+    "prod": true
+   },
+   "hashes": {
+    "react/cjs/react.development.js": "19c624f8050e41a9",
+    "react/cjs/react.production.js": "281151d4b70cc8e2",
+    "react-dom/cjs/react-dom-client.development.js": "2558252f548de5f1",
+    "react-dom/cjs/react-dom-client.production.js": "0a2ebf9d294a327f",
+    "scheduler/cjs/scheduler.production.js": "81891bbcdd78e398"
+   }
+  },
+  "compiler": {
+   "path": "react-builds/compiler-a3d8e745/index.js",
+   "bytes": 3782244,
+   "sha256": "c59ecf06d45b47db"
+  },
+  "loadStart": [
+   31.16748046875,
+   20.259765625,
+   13.9521484375
+  ],
+  "loadEnd": [
+   35.1708984375,
+   21.77392578125,
+   14.60791015625
+  ],
+  "browserVersion": "145.0.7632.6"
+ },
+ "results": [
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "redux",
+   "renders": 11.23,
+   "selectors": 812.23,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "redux +compiler",
+   "renders": 11.23,
+   "selectors": 801,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store",
+   "renders": 11.23,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "store +compiler",
+   "renders": 11.23,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "zustand",
+   "renders": 11.23,
+   "selectors": 822.46,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "mixed",
+   "bundle": "zustand +compiler",
+   "renders": 11.23,
+   "selectors": 822.46,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementRandom",
+   "bundle": "redux",
+   "renders": 1,
+   "selectors": 802,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementRandom",
+   "bundle": "redux +compiler",
+   "renders": 1,
+   "selectors": 801,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementRandom",
+   "bundle": "store",
+   "renders": 1,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementRandom",
+   "bundle": "store +compiler",
+   "renders": 1,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementRandom",
+   "bundle": "zustand",
+   "renders": 1,
+   "selectors": 802,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementRandom",
+   "bundle": "zustand +compiler",
+   "renders": 1,
+   "selectors": 802,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendRandomCharacter",
+   "bundle": "redux",
+   "renders": 0.995,
+   "selectors": 797.99,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendRandomCharacter",
+   "bundle": "redux +compiler",
+   "renders": 0.995,
+   "selectors": 796.995,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendRandomCharacter",
+   "bundle": "store",
+   "renders": 0.995,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendRandomCharacter",
+   "bundle": "store +compiler",
+   "renders": 0.995,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendRandomCharacter",
+   "bundle": "zustand",
+   "renders": 0.995,
+   "selectors": 797.99,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendRandomCharacter",
+   "bundle": "zustand +compiler",
+   "renders": 0.995,
+   "selectors": 797.99,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementFifth",
+   "bundle": "redux",
+   "renders": 40,
+   "selectors": 841,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementFifth",
+   "bundle": "redux +compiler",
+   "renders": 40,
+   "selectors": 801,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementFifth",
+   "bundle": "store",
+   "renders": 40,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementFifth",
+   "bundle": "store +compiler",
+   "renders": 40,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementFifth",
+   "bundle": "zustand",
+   "renders": 40,
+   "selectors": 880,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementFifth",
+   "bundle": "zustand +compiler",
+   "renders": 40,
+   "selectors": 880,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementThird",
+   "bundle": "redux",
+   "renders": 67,
+   "selectors": 868,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementThird",
+   "bundle": "redux +compiler",
+   "renders": 67,
+   "selectors": 801,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementThird",
+   "bundle": "store",
+   "renders": 67,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementThird",
+   "bundle": "store +compiler",
+   "renders": 67,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementThird",
+   "bundle": "zustand",
+   "renders": 67,
+   "selectors": 934,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "incrementThird",
+   "bundle": "zustand +compiler",
+   "renders": 67,
+   "selectors": 934,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendMany",
+   "bundle": "redux",
+   "renders": 150,
+   "selectors": 951,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendMany",
+   "bundle": "redux +compiler",
+   "renders": 150,
+   "selectors": 801,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendMany",
+   "bundle": "store",
+   "renders": 150,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendMany",
+   "bundle": "store +compiler",
+   "renders": 150,
+   "selectors": 0,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendMany",
+   "bundle": "zustand",
+   "renders": 150,
+   "selectors": 1100,
+   "derivations": 0
+  },
+  {
+   "kind": "counts",
+   "scenario": "appendMany",
+   "bundle": "zustand +compiler",
+   "renders": 150,
+   "selectors": 1100,
+   "derivations": 0
+  }
+ ]
+}
