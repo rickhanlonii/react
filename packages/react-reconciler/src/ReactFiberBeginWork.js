@@ -117,7 +117,12 @@ import {
   enableLegacyHidden,
   enableCPUSuspense,
   enableViewTransition,
+  enableStore,
 } from 'shared/ReactFeatureFlags';
+import {
+  hasEntangledStoreAction,
+  suspendIfStoreActionPending,
+} from './ReactFiberStore';
 import shallowEqual from 'shared/shallowEqual';
 import getComponentNameFromFiber from 'react-reconciler/src/getComponentNameFromFiber';
 import getComponentNameFromType from 'shared/getComponentNameFromType';
@@ -914,6 +919,12 @@ function getDeferredAction(
 ): Thenable<void> | null {
   const action = peekEntangledActionThenable();
   if (action === null) {
+    return null;
+  }
+  if (enableStore && hasEntangledStoreAction()) {
+    // The store combines this Action with an earlier write. Removing just
+    // the Action's lane on reveal would expose the earlier hook state
+    // alongside the combined store value.
     return null;
   }
   if (prevState !== null) {
@@ -1954,6 +1965,9 @@ function updateHostRoot(
   // it needs to happen after the `pushCacheProvider` call above to avoid a
   // context stack mismatch. A bit unfortunate.
   suspendIfUpdateReadFromEntangledAsyncAction();
+  if (enableStore) {
+    suspendIfStoreActionPending();
+  }
 
   // Caution: React DevTools currently depends on this property
   // being called "element".
@@ -3926,6 +3940,9 @@ function attemptEarlyBailoutIfNoScheduledUpdate(
 
       const cache: Cache = current.memoizedState.cache;
       pushCacheProvider(workInProgress, cache);
+      if (enableStore) {
+        suspendIfStoreActionPending();
+      }
       resetHydrationState();
       break;
     }

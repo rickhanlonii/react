@@ -7,6 +7,7 @@
  * @flow
  */
 
+import {registerStoreRenderer} from './ReactFiberStore';
 import type {ReactNodeList, ReactFormState} from 'shared/ReactTypes';
 import type {
   FiberRoot,
@@ -34,6 +35,7 @@ import {
   enableViewTransition,
   enableGestureTransition,
   enableDefaultTransitionIndicator,
+  enableStore,
 } from 'shared/ReactFeatureFlags';
 import {initializeUpdateQueue} from './ReactFiberClassUpdateQueue';
 import {ConcurrentRoot} from './ReactRootTags';
@@ -215,6 +217,7 @@ export function createFiberRoot(
   uninitializedFiber.memoizedState = initialState;
 
   initializeUpdateQueue(uninitializedFiber);
+  if (enableStore) registerStoreRenderer();
 
   return root;
 }

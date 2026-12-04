@@ -18,6 +18,7 @@ import type {TransitionTypes} from './ReactTransitionType';
 import ReactSharedInternals from 'shared/ReactSharedInternals';
 
 import {
+  enableStore,
   enableTransitionTracing,
   enableViewTransition,
   enableGestureTransition,
@@ -25,6 +26,7 @@ import {
 
 import reportGlobalError from 'shared/reportGlobalError';
 
+import {trackInitialAction} from './ReactStore';
 import noop from 'shared/noop';
 
 export type Transition = {
@@ -84,6 +86,9 @@ export function startTransition(
       returnValue !== null &&
       typeof returnValue.then === 'function'
     ) {
+      if (enableStore) {
+        trackInitialAction(returnValue as any);
+      }
       if (__DEV__) {
         // Keep track of the number of async transitions still running so we can warn.
         ReactSharedInternals.asyncTransitions++;

@@ -7,12 +7,15 @@
  * @flow
  */
 
+import {registerStoreEvent, finishStoreEvent} from './ReactFiberStore';
+
 import type {FiberRoot} from './ReactInternalTypes';
 import type {Lane, Lanes} from './ReactFiberLane';
 import type {PriorityLevel} from 'scheduler/src/SchedulerPriorities';
 import type {Transition} from 'react/src/ReactStartTransition';
 
 import {
+  enableStore,
   disableSchedulerTimeoutInWorkLoop,
   enableProfilerTimer,
   enableProfilerNestedUpdatePhase,
@@ -260,6 +263,7 @@ function processRootScheduleInMicrotask() {
   let root = firstScheduledRoot;
   while (root !== null) {
     const next = root.next;
+    if (enableStore) registerStoreEvent(root);
     const nextLanes = scheduleTaskForRootDuringMicrotask(root, currentTime);
     if (nextLanes === NoLane) {
       // This root has no more pending work. Remove it from the schedule. To
@@ -300,6 +304,9 @@ function processRootScheduleInMicrotask() {
     }
     root = next;
   }
+
+  // Commit callbacks in the sync flush may start another batch of writes.
+  if (enableStore) finishStoreEvent();
 
   // At the end of the microtask, flush any pending synchronous work. This has
   // to come at the end, because it does actual rendering work that might throw.

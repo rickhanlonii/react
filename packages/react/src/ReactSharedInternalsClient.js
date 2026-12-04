@@ -7,12 +7,14 @@
  * @flow
  */
 
+import type {StoreRegistry} from './ReactStore';
 import type {Dispatcher} from 'react-reconciler/src/ReactInternalTypes';
 import type {AsyncDispatcher} from 'react-reconciler/src/ReactInternalTypes';
 import type {Transition} from './ReactStartTransition';
 import type {GestureProvider, GestureOptions} from 'shared/ReactTypes';
 
-import {enableGestureTransition} from 'shared/ReactFeatureFlags';
+import {enableGestureTransition, enableStore} from 'shared/ReactFeatureFlags';
+import {initializeStoreRegistry} from './ReactStore';
 
 type onStartTransitionFinish = (Transition, mixed) => void;
 type onStartGestureTransitionFinish = (
@@ -22,6 +24,7 @@ type onStartGestureTransitionFinish = (
 ) => () => void;
 
 export type SharedStateClient = {
+  U: StoreRegistry, // Store writes before the first subscription
   H: null | Dispatcher, // ReactCurrentDispatcher for Hooks
   A: null | AsyncDispatcher, // ReactCurrentCache for Cache
   T: null | Transition, // ReactCurrentBatchConfig for Transitions
@@ -63,6 +66,9 @@ const ReactSharedInternals: SharedStateClient = {
   T: null,
   S: null,
 } as any;
+if (enableStore) {
+  initializeStoreRegistry(ReactSharedInternals);
+}
 if (enableGestureTransition) {
   ReactSharedInternals.G = null;
 }

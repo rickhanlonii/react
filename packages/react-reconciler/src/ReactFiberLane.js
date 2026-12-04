@@ -56,7 +56,7 @@ export const SyncUpdateLanes: Lane =
 export const GestureLane: Lane = /*                     */ 0b0000000000000000000000001000000;
 
 const TransitionHydrationLane: Lane = /*                */ 0b0000000000000000000000010000000;
-const TransitionLanes: Lanes = /*                       */ 0b0000000001111111111111100000000;
+export const TransitionLanes: Lanes = /*                       */ 0b0000000001111111111111100000000;
 const TransitionLane1: Lane = /*                        */ 0b0000000000000000000000100000000;
 const TransitionLane2: Lane = /*                        */ 0b0000000000000000000001000000000;
 const TransitionLane3: Lane = /*                        */ 0b0000000000000000000010000000000;

@@ -7,6 +7,7 @@
  * @flow
  */
 
+import {getStoreEvent} from './ReactFiberStore';
 import type {
   Thenable,
   FulfilledThenable,
@@ -25,6 +26,7 @@ import {
   clearAsyncTransitionTimer,
 } from './ReactProfilerTimer';
 import {
+  enableStore,
   enableComponentPerformanceTrack,
   enableProfilerTimer,
   enableDefaultTransitionIndicator,
@@ -95,6 +97,9 @@ export function entangleAsyncAction<S>(
       ensureScheduleIsScheduled();
     }
   }
+  // A root with a companion update can suspend before the Action first
+  // writes a store. Remember it while it's still on the schedule.
+  if (enableStore) getStoreEvent(currentEntangledLane);
   currentEntangledPendingCount++;
   thenable.then(pingEngtangledActionScope, pingEngtangledActionScope);
   return thenable;
@@ -128,6 +133,7 @@ function pingEngtangledActionScope() {
       const listeners = currentEntangledListeners;
       currentEntangledListeners = null;
       currentEntangledLane = NoLane;
+      if (enableStore) ensureScheduleIsScheduled();
       currentEntangledActionThenable = null;
       needsIsomorphicIndicator = false;
       for (let i = 0; i < listeners.length; i++) {
