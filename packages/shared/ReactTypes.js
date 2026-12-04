@@ -7,6 +7,7 @@
  * @flow
  */
 
+import type {Fiber, FiberRoot} from 'react-reconciler/src/ReactInternalTypes';
 import type {ReactOptimisticKey} from './ReactSymbols';
 
 export type {ReactOptimisticKey};
@@ -72,7 +73,14 @@ export type ReactContext<T> = {
 
 export type ReactStore<T, A = T> = {
   $$typeof: symbol,
+  _reducer: null | ((T, A) => T),
+  _committed: T,
+  _sync: T,
+  _transition: T,
   _initial: T,
+  _owner: null | FiberRoot,
+  _notify: null | ((ReactStore<T, A>, T, null | (T => T)) => void),
+  _readers: null | Set<Fiber>,
   update: (action: A) => void,
 };
 

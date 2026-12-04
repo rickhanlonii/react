@@ -242,7 +242,7 @@ export function unsafe_markUpdateLaneFromFiberToRoot(
   return root;
 }
 
-function markUpdateLaneFromFiberToRoot(
+export function markUpdateLaneFromFiberToRoot(
   sourceFiber: Fiber,
   update: ConcurrentUpdate | null,
   lane: Lane,
