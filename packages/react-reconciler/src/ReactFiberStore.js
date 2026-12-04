@@ -12,7 +12,10 @@ import type {RetryQueue} from './ReactFiberSuspenseComponent';
 import type {Fiber, FiberRoot} from './ReactInternalTypes';
 import type {Lanes} from './ReactFiberLane';
 
-import {enableUpdaterTracking} from 'shared/ReactFeatureFlags';
+import {
+  enableSchedulingProfiler,
+  enableUpdaterTracking,
+} from 'shared/ReactFeatureFlags';
 import {
   NoLanes,
   SyncLane,
@@ -34,6 +37,7 @@ import {
   peekEntangledActionLane,
   peekEntangledActionThenable,
 } from './ReactFiberAsyncAction';
+import {markStateUpdateScheduled} from './ReactFiberDevToolsHook';
 import {StrictLegacyMode} from './ReactTypeOfMode';
 import is from 'shared/objectIs';
 
@@ -246,13 +250,14 @@ function updateObservedStore<T, A>(
   work.stores.set(store, writes | lane);
 
   const hostRoot = root.current;
-  if (!alreadyPending) {
+  if (!alreadyPending || enableSchedulingProfiler) {
     getReaders(store).forEach(fiber => {
       fiber.lanes = mergeLanes(fiber.lanes, lane);
       const alternate = fiber.alternate;
       if (alternate !== null) {
         alternate.lanes = mergeLanes(alternate.lanes, lane);
       }
+      if (enableSchedulingProfiler) markStateUpdateScheduled(fiber, lane);
     });
   }
   let source = hostRoot;
