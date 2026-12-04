@@ -53,6 +53,11 @@ pub fn flatten_scopes_with_hooks_or_use_hir(
         // Check instructions for hook or use calls
         for instr_id in &block.instructions {
             let instr = &func.instructions[instr_id.0 as usize];
+            if react_compiler_hir::has_indirect_use(func, &instr.value, env) {
+                prune.extend(active_scopes.iter().map(|s| s.block));
+                active_scopes.clear();
+                continue;
+            }
             match &instr.value {
                 InstructionValue::CallExpression { callee, .. } => {
                     let callee_ty =

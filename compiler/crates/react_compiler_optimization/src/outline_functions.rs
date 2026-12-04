@@ -63,6 +63,7 @@ pub fn outline_functions(
                     // 2. Anonymous (no explicit id on the inner function)
                     // 3. Not an fbt operand
                     if inner_func.context.is_empty()
+                        && !inner_func.has_untracked_use
                         && inner_func.id.is_none()
                         && !fbt_operands.contains(&lvalue_id)
                     {

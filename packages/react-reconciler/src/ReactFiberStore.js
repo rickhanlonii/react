@@ -25,7 +25,11 @@ import {getRetryQueue} from './ReactFiberSuspenseComponent';
 import type {Fiber, FiberRoot} from './ReactInternalTypes';
 import type {Lanes} from './ReactFiberLane';
 
-import {enableStore, enableUpdaterTracking} from 'shared/ReactFeatureFlags';
+import {
+  enableStore,
+  enableSchedulingProfiler,
+  enableUpdaterTracking,
+} from 'shared/ReactFeatureFlags';
 import {
   NoLanes,
   SyncLane,
@@ -49,6 +53,7 @@ import {
   peekEntangledActionLane,
   peekEntangledActionThenable,
 } from './ReactFiberAsyncAction';
+import {markStateUpdateScheduled} from './ReactFiberDevToolsHook';
 import {DehydratedFragment, HostRoot} from './ReactWorkTags';
 import {
   DehydratedStatic,
@@ -752,7 +757,7 @@ function dispatch(store: Store, next: any, apply: Project): void {
   store._sync = sync;
   if (own.unmounting) return;
   const hostRoot = root.current;
-  if ((writes & lane) === NoLanes) {
+  if ((writes & lane) === NoLanes || enableSchedulingProfiler) {
     // Mark the readers now so a subsequent setState on the same fiber sees
     // pending work when deciding whether to bail out eagerly.
     getReaders(store).forEach(fiber => {
@@ -761,6 +766,7 @@ function dispatch(store: Store, next: any, apply: Project): void {
       if (alternate !== null) {
         alternate.lanes = mergeLanes(alternate.lanes, lane);
       }
+      if (enableSchedulingProfiler) markStateUpdateScheduled(fiber, lane);
     });
   }
   let source = hostRoot;

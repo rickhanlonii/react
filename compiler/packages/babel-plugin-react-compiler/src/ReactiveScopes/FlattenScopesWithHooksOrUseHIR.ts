@@ -12,6 +12,7 @@ import {
   LabelTerminal,
   PrunedScopeTerminal,
   getHookKind,
+  hasIndirectUse,
   isUseOperator,
 } from '../HIR';
 import {retainWhere} from '../Utils/utils';
@@ -46,6 +47,11 @@ export function flattenScopesWithHooksOrUseHIR(fn: HIRFunction): void {
 
     for (const instr of block.instructions) {
       const {value} = instr;
+      if (hasIndirectUse(fn, value)) {
+        prune.push(...activeScopes.map(entry => entry.block));
+        activeScopes.length = 0;
+        continue;
+      }
       switch (value.kind) {
         case 'MethodCall':
         case 'CallExpression': {

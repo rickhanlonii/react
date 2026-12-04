@@ -489,6 +489,7 @@ fn emit_outlined_fn(
         is_async: false,
         directives: Vec::new(),
         aliasing_effects: Some(vec![]),
+        has_untracked_use: false,
         loc: None,
     };
 

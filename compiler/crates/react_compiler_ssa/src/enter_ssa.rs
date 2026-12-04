@@ -527,5 +527,6 @@ pub fn placeholder_function() -> HirFunction {
         is_async: false,
         directives: Vec::new(),
         aliasing_effects: None,
+        has_untracked_use: false,
     }
 }

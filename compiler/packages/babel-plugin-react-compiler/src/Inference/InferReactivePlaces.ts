@@ -18,6 +18,7 @@ import {
   getHookKind,
   isStableType,
   isStableTypeContainer,
+  hasIndirectUse,
   isUseOperator,
 } from '../HIR';
 import {
@@ -244,7 +245,7 @@ export function inferReactivePlaces(fn: HIRFunction): void {
       for (const instruction of block.instructions) {
         stableIdentifierSources.handleInstruction(instruction);
         const {value} = instruction;
-        let hasReactiveInput = false;
+        let hasReactiveInput = hasIndirectUse(fn, value);
         /*
          * NOTE: we want to mark all operands as reactive or not, so we
          * avoid short-circuiting here

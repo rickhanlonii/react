@@ -174,6 +174,7 @@ pub struct HirFunction {
     pub is_async: bool,
     pub directives: Vec<String>,
     pub aliasing_effects: Option<Vec<AliasingEffect>>,
+    pub has_untracked_use: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1591,6 +1592,25 @@ pub fn is_use_effect_event_type(ty: &Type) -> bool {
 pub fn is_ref_or_ref_like_mutable_type(ty: &Type) -> bool {
     matches!(ty, Type::Object { shape_id: Some(id) }
         if id == object_shape::BUILT_IN_USE_REF_ID || id == object_shape::REANIMATED_SHARED_VALUE_ID)
+}
+
+/// Keep a local callback's identity fresh if it can read through use().
+/// If use itself escapes as a value, any call in the component could invoke it.
+pub fn has_indirect_use(
+    func: &HirFunction,
+    value: &InstructionValue,
+    env: &environment::Environment,
+) -> bool {
+    match value {
+        InstructionValue::FunctionExpression { lowered_func, .. }
+        | InstructionValue::ObjectMethod { lowered_func, .. } => {
+            env.functions[lowered_func.func.0 as usize].has_untracked_use
+        }
+        InstructionValue::CallExpression { .. } | InstructionValue::MethodCall { .. } => {
+            func.has_untracked_use
+        }
+        _ => false,
+    }
 }
 
 /// Returns true if the type is the `use()` operator (React.use).

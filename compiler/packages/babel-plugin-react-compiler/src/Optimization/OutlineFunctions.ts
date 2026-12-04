@@ -33,6 +33,7 @@ export function outlineFunctions(
       if (
         value.kind === 'FunctionExpression' &&
         value.loweredFunc.func.context.length === 0 &&
+        !value.loweredFunc.func.hasUntrackedUse &&
         // TODO: handle outlining named functions
         value.loweredFunc.func.id === null &&
         !fbtOperands.has(lvalue.identifier.id)

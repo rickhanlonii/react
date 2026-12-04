@@ -124,7 +124,7 @@ pub fn infer_reactive_places(
                 let value = &instr.value;
 
                 // Check if any operand is reactive
-                let mut has_reactive_input = false;
+                let mut has_reactive_input = react_compiler_hir::has_indirect_use(func, value, env);
                 let operands: Vec<IdentifierId> =
                     visitors::each_instruction_value_operand(value, env)
                         .into_iter()
@@ -590,7 +590,8 @@ fn apply_reactive_flags_replay(
                     .into_iter()
                     .map(|p| p.identifier)
                     .collect();
-            let mut has_reactive_input = false;
+            let mut has_reactive_input =
+                react_compiler_hir::has_indirect_use(func, &instr.value, env);
             for &op_id in &value_operand_ids {
                 if reactive_ids.contains(&op_id) {
                     has_reactive_input = true;

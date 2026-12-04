@@ -6,7 +6,13 @@
  */
 
 import {CompilerError} from '../CompilerError';
-import {Effect, HIRFunction, IdentifierId, makeInstructionId} from '../HIR';
+import {
+  Effect,
+  HIRFunction,
+  IdentifierId,
+  isUseOperator,
+  makeInstructionId,
+} from '../HIR';
 import {deadCodeElimination} from '../Optimization';
 import {inferReactiveScopeVariables} from '../ReactiveScopes';
 import {rewriteInstructionKindsBasedOnReassignment} from '../SSA';
@@ -15,12 +21,32 @@ import {inferMutationAliasingEffects} from './InferMutationAliasingEffects';
 import {inferMutationAliasingRanges} from './InferMutationAliasingRanges';
 
 export default function analyseFunctions(func: HIRFunction): void {
+  const nested = func.fnType === 'Other';
+  let references: Set<IdentifierId> | null = null;
   for (const [_, block] of func.body.blocks) {
     for (const instr of block.instructions) {
+      /*
+       * Direct calls in the component already have reactive results.
+       * Inside a callback the caller needs to account for every read.
+       */
+      if (isUseOperator(instr.lvalue.identifier)) {
+        references ??= new Set();
+        references.add(instr.lvalue.identifier.id);
+      }
+      if (!nested && references !== null) {
+        if (instr.value.kind === 'MethodCall') {
+          references.delete(instr.value.property.identifier.id);
+        } else if (instr.value.kind === 'CallExpression') {
+          references.delete(instr.value.callee.identifier.id);
+        }
+      }
       switch (instr.value.kind) {
         case 'ObjectMethod':
         case 'FunctionExpression': {
           lowerWithMutationAliasing(instr.value.loweredFunc.func);
+          if (nested && instr.value.loweredFunc.func.hasUntrackedUse) {
+            func.hasUntrackedUse = true;
+          }
 
           /**
            * Reset mutable range for outer inferReferenceEffects
@@ -42,6 +68,9 @@ export default function analyseFunctions(func: HIRFunction): void {
         }
       }
     }
+  }
+  if (references !== null && references.size > 0) {
+    func.hasUntrackedUse = true;
   }
 }
 

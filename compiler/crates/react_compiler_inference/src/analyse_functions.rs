@@ -43,11 +43,23 @@ where
 {
     // Collect FunctionIds from FunctionExpression/ObjectMethod instructions.
     // We collect first to avoid borrow conflicts with env.functions.
+    let nested = matches!(func.fn_type, react_compiler_hir::ReactFunctionType::Other);
+    let mut references = rustc_hash::FxHashSet::default();
     let mut inner_func_ids: Vec<FunctionId> = Vec::new();
     for (_block_id, block) in &func.body.blocks {
         for instr_id in &block.instructions {
             let instr = &func.instructions[instr_id.0 as usize];
+            let ty = env.identifiers[instr.lvalue.identifier.0 as usize].type_;
+            if react_compiler_hir::is_use_operator_type(&env.types[ty.0 as usize]) {
+                references.insert(instr.lvalue.identifier);
+            }
             match &instr.value {
+                InstructionValue::CallExpression { callee, .. } if !nested => {
+                    references.remove(&callee.identifier);
+                }
+                InstructionValue::MethodCall { property, .. } if !nested => {
+                    references.remove(&property.identifier);
+                }
                 InstructionValue::FunctionExpression { lowered_func, .. }
                 | InstructionValue::ObjectMethod { lowered_func, .. } => {
                     inner_func_ids.push(lowered_func.func);
@@ -56,6 +68,8 @@ where
             }
         }
     }
+
+    func.has_untracked_use = !references.is_empty();
 
     // Process each inner function
     for func_id in inner_func_ids {
@@ -66,6 +80,7 @@ where
         );
 
         lower_with_mutation_aliasing(&mut inner_func, env, debug_logger)?;
+        func.has_untracked_use |= nested && inner_func.has_untracked_use;
 
         // If an invariant error was recorded, put the function back and stop processing
         if env.has_invariant_errors() {
@@ -215,5 +230,6 @@ fn placeholder_function() -> HirFunction {
         is_async: false,
         directives: Vec::new(),
         aliasing_effects: None,
+        has_untracked_use: false,
     }
 }

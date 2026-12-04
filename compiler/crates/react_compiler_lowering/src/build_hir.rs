@@ -6297,6 +6297,7 @@ fn lower_inner(
             is_async,
             directives,
             aliasing_effects: None,
+            has_untracked_use: false,
         },
         used_names,
         child_bindings,

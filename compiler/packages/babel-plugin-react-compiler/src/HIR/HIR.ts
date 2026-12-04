@@ -298,6 +298,7 @@ export type HIRFunction = {
   async: boolean;
   directives: Array<string>;
   aliasingEffects: Array<AliasingEffect> | null;
+  hasUntrackedUse?: boolean;
 };
 
 /*
@@ -1992,6 +1993,28 @@ export function isUseContextHookType(id: Identifier): boolean {
 
 export function getHookKind(env: Environment, id: Identifier): HookKind | null {
   return getHookKindForType(env, id.type);
+}
+
+/**
+ * Calling a local callback can read a different value each render, even if
+ * the callback has no captures. Keep its identity fresh so a consumer such
+ * as array.map(callback) repeats the read. If use itself escapes as a
+ * value in the component, any call there could invoke it.
+ */
+export function hasIndirectUse(
+  fn: HIRFunction,
+  value: InstructionValue,
+): boolean {
+  switch (value.kind) {
+    case 'FunctionExpression':
+    case 'ObjectMethod':
+      return value.loweredFunc.func.hasUntrackedUse === true;
+    case 'CallExpression':
+    case 'MethodCall':
+      return fn.hasUntrackedUse === true;
+    default:
+      return false;
+  }
 }
 
 export function isUseOperator(id: Identifier): boolean {
