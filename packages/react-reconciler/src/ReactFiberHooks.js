@@ -164,6 +164,7 @@ import {callComponentInDEV} from './ReactFiberCallUserSpace';
 import {scheduleGesture} from './ReactFiberGestureScheduler';
 import {
   registerStoreRevert,
+  markStoreHydration,
   bindStoreAction,
   recordStoreCompanionLane,
   didReadStores,
@@ -1228,6 +1229,7 @@ function useStore<T>(store: ReactStore<T>): T {
   const selected = readStore(store, root);
   const value = getIsHydrating() ? store._initial : selected;
   if (value === ReactSharedInternals.U.unavailable) throw value;
+  markStoreHydration(root, root.current.alternate, store, value);
   const reads = componentUpdateQueue.storeReads;
   if (reads == null) componentUpdateQueue.storeReads = [store, value];
   else reads.push(store, value);

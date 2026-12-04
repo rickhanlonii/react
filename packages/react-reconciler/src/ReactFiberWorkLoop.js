@@ -161,6 +161,7 @@ import {
   commitStores,
   publishStores,
   includeStoreLanes,
+  requestStoreHydration,
   isStoreRenderInvalid,
 } from './ReactFiberStore';
 import {
@@ -1232,7 +1233,11 @@ export function performWorkOnRoot(
       // The render completed.
 
       // A render-phase store write can invalidate even a synchronous pass.
-      if (enableStore && isStoreRenderInvalid(root, root.current.alternate)) {
+      if (
+        enableStore &&
+        (isStoreRenderInvalid(root, root.current.alternate) ||
+          requestStoreHydration(root, lanes))
+      ) {
         storeRenderRetries++;
         exitStatus = renderRootSync(root, lanes, false);
         renderWasConcurrent = false;

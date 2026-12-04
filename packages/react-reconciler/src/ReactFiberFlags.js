@@ -63,17 +63,17 @@ export const NeedsPropagation = /*             */ 0b0000000000010000000000000000
 // since we can defer traversing the tree during layout to look for Passive effects,
 // and instead rely on the static flag as a signal that there may be cleanup work.
 export const Forked = /*                       */ 0b0000000000100000000000000000000;
-export const SnapshotStatic = /*               */ 0b0000000001000000000000000000000;
+// Marks a fragment with opaque server HTML. On the root, this means a
+// store has advanced while some HTML still shows its initial value.
+export const DehydratedStatic = /*               */ 0b0000000001000000000000000000000;
 export const LayoutStatic = /*                 */ 0b0000000010000000000000000000000;
 export const RefStatic = LayoutStatic;
 export const PassiveStatic = /*                */ 0b0000000100000000000000000000000;
 export const MaySuspendCommit = /*             */ 0b0000001000000000000000000000000;
 // ViewTransitionNamedStatic tracks explicitly name ViewTransition components deeply
-// that might need to be visited during clean up. This is similar to SnapshotStatic
-// if there was any other use for it. It also needs to run in the same phase as
+// that might need to be visited during clean up. It runs in the same phase as
 // MaySuspendCommit tracking.
-export const ViewTransitionNamedStatic =
-  /*    */ SnapshotStatic | MaySuspendCommit;
+export const ViewTransitionNamedStatic = MaySuspendCommit;
 // ViewTransitionStatic tracks whether there are an ViewTransition components from
 // the nearest HostComponent down. It resets at every HostComponent level.
 export const ViewTransitionStatic = /*         */ 0b0000010000000000000000000000000;
@@ -129,6 +129,7 @@ export const PassiveTransitionMask: number = PassiveMask | Update | Placement;
 // This allows certain concepts to persist without recalculating them,
 // e.g. whether a subtree contains passive effects or portals.
 export const StaticMask =
+  DehydratedStatic |
   LayoutStatic |
   PassiveStatic |
   RefStatic |

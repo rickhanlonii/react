@@ -40,11 +40,17 @@ import {
   enableLegacyHidden,
   enableTransitionTracing,
   enableObjectFiber,
+  enableStore,
   enableViewTransition,
   enableSuspenseyImages,
   enableOptimisticKey,
 } from 'shared/ReactFeatureFlags';
-import {NoFlags, Placement, StaticMask} from './ReactFiberFlags';
+import {
+  NoFlags,
+  Placement,
+  StaticMask,
+  DehydratedStatic,
+} from './ReactFiberFlags';
 import {
   ClassComponent,
   HostRoot,
@@ -916,6 +922,7 @@ export function createFiberFromDehydratedFragment(
   dehydratedNode: SuspenseInstance | ActivityInstance,
 ): Fiber {
   const fiber = createFiber(DehydratedFragment, null, null, NoMode);
+  if (enableStore) fiber.flags |= DehydratedStatic;
   fiber.stateNode = dehydratedNode;
   return fiber;
 }

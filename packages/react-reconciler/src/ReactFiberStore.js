@@ -49,7 +49,13 @@ import {
   peekEntangledActionLane,
   peekEntangledActionThenable,
 } from './ReactFiberAsyncAction';
-import {HostRoot} from './ReactWorkTags';
+import {DehydratedFragment, HostRoot} from './ReactWorkTags';
+import {
+  DehydratedStatic,
+  MutationMask,
+  LayoutMask,
+  PassiveMask,
+} from './ReactFiberFlags';
 import {StrictLegacyMode} from './ReactTypeOfMode';
 import is from 'shared/objectIs';
 
@@ -412,6 +418,86 @@ function selectSlot(store: Store, slots: StoreSlots, included: Lanes): any {
     : slots._sync;
 }
 
+// A changed value may be selected before the first reader mounts or
+// discovered by a live reader after its sibling began hydrating.
+export function markStoreHydration(
+  root: FiberRoot,
+  tree: Fiber | null,
+  store: Store,
+  value: any,
+): void {
+  if (
+    tree !== null &&
+    (root.current.subtreeFlags & DehydratedStatic) !== 0 &&
+    !is(value, store._initial)
+  ) {
+    tree.flags |= DehydratedStatic;
+  }
+}
+
+// A dehydrated subtree has no subscribers yet. It may have rendered this
+// store on the server, so attempt selective hydration before a live change
+// can commit next to its original HTML.
+export function requestStoreHydration(root: FiberRoot, lanes: Lanes): boolean {
+  const tree = root.current.alternate;
+  if (tree === null || (tree.flags & DehydratedStatic) === 0) return false;
+  // Keep the root marked through bailouts. A companion update inside a
+  // hidden Activity can become visible during a later render.
+  if ((tree.subtreeFlags & DehydratedStatic) === 0) {
+    tree.flags &= ~DehydratedStatic;
+  }
+  if (!hasLiveEffects(tree)) return false;
+  // A boundary that hydrated in this render still read the creation value.
+  return scheduleStoreHydration(root.current, lanes);
+}
+
+function scheduleStoreHydration(current: Fiber, lanes: Lanes): boolean {
+  let child = current.child;
+  if (child !== null && child.tag === DehydratedFragment) {
+    // A context change similarly marks both the boundary and its children.
+    if ((current.lanes & current.childLanes & lanes) !== NoLanes) return false;
+    current.lanes |= lanes;
+    current.childLanes |= lanes;
+    return true;
+  }
+  let changed = false;
+  while (child !== null) {
+    if (
+      (child.subtreeFlags & DehydratedStatic) !== 0 &&
+      scheduleStoreHydration(child, lanes)
+    ) {
+      changed = true;
+    }
+    child = child.sibling;
+  }
+  if (changed) current.childLanes |= lanes;
+  return changed;
+}
+
+const LiveEffectsMask = MutationMask | LayoutMask | PassiveMask;
+
+function hasLiveEffects(fiber: Fiber): boolean {
+  const current = fiber.alternate;
+  if (
+    current !== null &&
+    current.child !== null &&
+    current.child.tag === DehydratedFragment &&
+    fiber.deletions === null
+  ) {
+    // Hydrating in place still shows the server's initial value.
+    return false;
+  }
+  if ((fiber.flags & LiveEffectsMask) !== 0) return true;
+  if ((fiber.subtreeFlags & LiveEffectsMask) !== 0) {
+    let child = fiber.child;
+    while (child !== null) {
+      if (hasLiveEffects(child)) return true;
+      child = child.sibling;
+    }
+  }
+  return false;
+}
+
 export function recordStoreCompanionLane(lane: Lanes): void {
   if (currentStoreRender !== null) {
     currentStoreRender.consumedLanes |= lane;
@@ -455,6 +541,7 @@ export function prepareStoreRender(
     const included = writes & lanes;
     if (!included) return;
     const value = selectSlot(store, slots, included);
+    markStoreHydration(root, tree, store, value);
     const changed = !is(slots._committed, value);
     if (included & action) {
       if (changed || work.queued) render.suspend = true;
@@ -653,7 +740,10 @@ function dispatch(store: Store, next: any, apply: Project): void {
   if (
     is(next, store._transition) &&
     is(sync, store._sync) &&
-    (isRenderPhaseUpdate || !writes)
+    (isRenderPhaseUpdate ||
+      (!writes &&
+        (!(root.current.subtreeFlags & DehydratedStatic) ||
+          is(next, store._initial))))
   ) {
     return;
   }
