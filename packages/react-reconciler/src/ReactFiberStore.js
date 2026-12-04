@@ -21,6 +21,7 @@ import type {
   Project,
 } from 'react/src/ReactStore';
 import type {ReactStore, Thenable} from 'shared/ReactTypes';
+import {getRetryQueue} from './ReactFiberSuspenseComponent';
 import type {Fiber, FiberRoot} from './ReactInternalTypes';
 import type {Lanes} from './ReactFiberLane';
 
@@ -697,6 +698,29 @@ function unsubscribeStore(store: ReactStore<any, any>, fiber: Fiber): void {
   }
 }
 
+export function getRetryStoreReads(
+  fiber: Fiber | null,
+): Set<ReactStore<any, any>> | null {
+  const queue = fiber === null ? null : getRetryQueue(fiber);
+  return queue === null ? null : queue.storeReads;
+}
+
+export function commitRetryStoreReads(
+  current: Fiber | null,
+  finished: Fiber | null,
+): void {
+  if (!didReadStores) return;
+  const prev = getRetryStoreReads(current);
+  const next = getRetryStoreReads(finished);
+  if (prev === next) return;
+  if (prev !== null && current !== null) {
+    prev.forEach(store => unsubscribeStore(store, current));
+  }
+  if (next !== null && finished !== null) {
+    next.forEach(store => getReaders(store).add(finished));
+  }
+}
+
 export function commitStoreReads(
   current: Fiber | null,
   finished: Fiber | null,
@@ -723,6 +747,39 @@ export function commitStoreReads(
       if (root !== null) scheduleUpdateOnFiber(root, finished, SyncLane);
     }
   }
+}
+
+// Called when a component suspends. The primary children of the Suspense
+// boundary are thrown away if the boundary shows its fallback, so they won't
+// subscribe to the stores they read. Collect the stores read by the component
+// that suspended and the components above it, up to the boundary: those are
+// the reads that can change what it renders. A store update then retries the
+// boundary, like an update to a context they read.
+export function collectStoreReadsOfSuspendedTree(
+  sourceFiber: Fiber | null,
+  boundary: Fiber,
+  stores: Set<ReactStore<any, any>> | null,
+): Set<ReactStore<any, any>> | null {
+  if (!didReadStores) return stores;
+  let fiber: Fiber | null = sourceFiber;
+  while (fiber !== null && fiber !== boundary) {
+    const queue: any = getRetryQueue(fiber);
+    const reads: ?(Array<any> | Set<Store>) =
+      queue === null ? null : queue.storeReads;
+    if (reads != null) {
+      if (stores === null) stores = new Set();
+      if (Array.isArray(reads)) {
+        for (let i = 0; i < reads.length; i += 2) stores.add(reads[i]);
+      } else {
+        // If a fallback suspended, the capturing boundary also takes
+        // over the retry subscriptions of the boundaries it discards.
+        const target = stores;
+        reads.forEach(store => target.add(store));
+      }
+    }
+    fiber = fiber.return;
+  }
+  return stores;
 }
 
 export function commitStores(root: FiberRoot): void {

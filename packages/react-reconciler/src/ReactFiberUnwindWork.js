@@ -16,7 +16,6 @@ import type {
   SuspenseListRenderState,
   RetryQueue,
 } from './ReactFiberSuspenseComponent';
-import type {OffscreenQueue} from './ReactFiberOffscreenComponent';
 import type {Cache} from './ReactFiberCacheComponent';
 import type {TracingMarkerInstance} from './ReactFiberTracingMarkerComponent';
 
@@ -40,9 +39,15 @@ import {DidCapture, NoFlags, ShouldCapture, Update} from './ReactFiberFlags';
 import {NoMode, ProfileMode} from './ReactTypeOfMode';
 import {
   enableProfilerTimer,
+  enableStore,
   enableTransitionTracing,
 } from 'shared/ReactFeatureFlags';
 
+import {
+  getRetryWakeables,
+  getOrCreateRetryWakeables,
+} from './ReactFiberSuspenseComponent';
+import {getRetryStoreReads} from './ReactFiberStore';
 import {popHostContainer, popHostContext} from './ReactFiberHostContext';
 import {
   popSuspenseListContext,
@@ -68,9 +73,8 @@ import {
 
 function transferRetryQueueToCapturingBoundary(unwoundBoundary: Fiber): void {
   // This boundary is being unwound without capturing, so it is not going to
-  // commit. If it caught wakeables in this render, nothing would listen for
-  // them. Its content can be tried again as soon as one of them resolves, so
-  // retry the boundary that is about to capture when they resolve, too.
+  // commit. The capturing boundary can try its content again when one of
+  // its wakeables resolves or a store it read changes.
   const retryQueue: RetryQueue | null = unwoundBoundary.updateQueue as any;
   if (retryQueue === null) {
     return;
@@ -87,36 +91,13 @@ function transferRetryQueueToCapturingBoundary(unwoundBoundary: Fiber): void {
   ) {
     return;
   }
-  let capturingRetryQueue: RetryQueue | null;
-  if (capturingBoundary.tag === OffscreenComponent) {
-    const offscreenQueue: OffscreenQueue | null =
-      capturingBoundary.updateQueue as any;
-    if (offscreenQueue === null) {
-      capturingRetryQueue = new Set();
-      const newOffscreenQueue: OffscreenQueue = {
-        transitions: null,
-        markerInstances: null,
-        retryQueue: capturingRetryQueue,
-      };
-      capturingBoundary.updateQueue = newOffscreenQueue;
-    } else {
-      capturingRetryQueue = offscreenQueue.retryQueue;
-      if (capturingRetryQueue === null) {
-        capturingRetryQueue = new Set();
-        offscreenQueue.retryQueue = capturingRetryQueue;
-      }
-    }
-  } else {
-    capturingRetryQueue = capturingBoundary.updateQueue as any;
-    if (capturingRetryQueue === null) {
-      capturingRetryQueue = new Set();
-      capturingBoundary.updateQueue = capturingRetryQueue;
-    }
+  const wakeables = getRetryWakeables(retryQueue);
+  const targetWakeables = getOrCreateRetryWakeables(capturingBoundary);
+  if (wakeables !== null) {
+    wakeables.forEach(wakeable => {
+      targetWakeables.add(wakeable);
+    });
   }
-  const targetRetryQueue = capturingRetryQueue;
-  retryQueue.forEach(wakeable => {
-    targetRetryQueue.add(wakeable);
-  });
 }
 
 function unwindWork(
@@ -260,6 +241,11 @@ function unwindWork(
         // Schedule the commit phase to attach retry listeners.
         workInProgress.flags |= Update;
         return workInProgress;
+      }
+      if (enableStore && getRetryStoreReads(workInProgress) !== null) {
+        // A row's forced fallback suspended after the list took over
+        // the reads of a different row.
+        transferRetryQueueToCapturingBoundary(workInProgress);
       }
       return null;
     }

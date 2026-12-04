@@ -12,11 +12,11 @@ import type {Lane, Lanes} from './ReactFiberLane';
 import type {CapturedValue} from './ReactCapturedValue';
 import type {Update} from './ReactFiberClassUpdateQueue';
 import type {Wakeable} from 'shared/ReactTypes';
-import type {
-  OffscreenQueue,
-  OffscreenState,
-} from './ReactFiberOffscreenComponent';
-import type {RetryQueue} from './ReactFiberSuspenseComponent';
+import type {OffscreenState} from './ReactFiberOffscreenComponent';
+import {
+  getRetryQueue,
+  getOrCreateRetryWakeables,
+} from './ReactFiberSuspenseComponent';
 
 import getComponentNameFromFiber from 'react-reconciler/src/getComponentNameFromFiber';
 import {
@@ -35,7 +35,8 @@ import {
   ForceClientRender,
   ScheduleRetry,
 } from './ReactFiberFlags';
-import {enableUpdaterTracking} from 'shared/ReactFeatureFlags';
+import {enableUpdaterTracking, enableStore} from 'shared/ReactFeatureFlags';
+import {collectStoreReadsOfSuspendedTree} from './ReactFiberStore';
 import {createCapturedValueAtFiber} from './ReactCapturedValue';
 import {
   enqueueCapturedUpdate,
@@ -236,6 +237,24 @@ function markSuspenseBoundaryShouldCapture(
   suspenseBoundary.lanes = rootRenderLanes;
 }
 
+function recordSuspension(
+  boundary: Fiber,
+  sourceFiber: Fiber,
+  wakeable: Wakeable,
+): void {
+  getOrCreateRetryWakeables(boundary).add(wakeable);
+  if (enableStore && boundary.tag !== ActivityComponent) {
+    const queue = getRetryQueue(boundary);
+    if (queue !== null) {
+      queue.storeReads = collectStoreReadsOfSuspendedTree(
+        sourceFiber,
+        boundary,
+        queue.storeReads,
+      );
+    }
+  }
+}
+
 function throwException(
   root: FiberRoot,
   returnFiber: Fiber | null,
@@ -332,14 +351,7 @@ function throwException(
             if (isSuspenseyResource) {
               suspenseBoundary.flags |= ScheduleRetry;
             } else {
-              const retryQueue: RetryQueue | null =
-                suspenseBoundary.updateQueue as any;
-              if (retryQueue === null) {
-                suspenseBoundary.updateQueue = new Set([wakeable]);
-              } else {
-                retryQueue.add(wakeable);
-              }
-
+              recordSuspension(suspenseBoundary, sourceFiber, wakeable);
               attachPingListener(root, wakeable, rootRenderLanes);
             }
             return false;
@@ -351,24 +363,7 @@ function throwException(
             if (isSuspenseyResource) {
               suspenseBoundary.flags |= ScheduleRetry;
             } else {
-              const offscreenQueue: OffscreenQueue | null =
-                suspenseBoundary.updateQueue as any;
-              if (offscreenQueue === null) {
-                const newOffscreenQueue: OffscreenQueue = {
-                  transitions: null,
-                  markerInstances: null,
-                  retryQueue: new Set([wakeable]),
-                };
-                suspenseBoundary.updateQueue = newOffscreenQueue;
-              } else {
-                const retryQueue = offscreenQueue.retryQueue;
-                if (retryQueue === null) {
-                  offscreenQueue.retryQueue = new Set([wakeable]);
-                } else {
-                  retryQueue.add(wakeable);
-                }
-              }
-
+              recordSuspension(suspenseBoundary, sourceFiber, wakeable);
               attachPingListener(root, wakeable, rootRenderLanes);
             }
             return false;

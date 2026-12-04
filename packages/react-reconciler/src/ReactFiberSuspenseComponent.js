@@ -7,14 +7,24 @@
  * @flow
  */
 
-import type {Wakeable, SuspenseListTailMode} from 'shared/ReactTypes';
+import type {
+  ReactStore,
+  Wakeable,
+  SuspenseListTailMode,
+} from 'shared/ReactTypes';
+import type {OffscreenQueue} from './ReactFiberOffscreenComponent';
 import type {Fiber} from './ReactInternalTypes';
 import type {SuspenseInstance} from './ReactFiberConfig';
 import type {Lane} from './ReactFiberLane';
 import type {TreeContext} from './ReactFiberTreeContext';
 import type {CapturedValue} from './ReactCapturedValue';
 
-import {SuspenseComponent, SuspenseListComponent} from './ReactWorkTags';
+import {enableStore} from 'shared/ReactFeatureFlags';
+import {
+  OffscreenComponent,
+  SuspenseComponent,
+  SuspenseListComponent,
+} from './ReactWorkTags';
 import {NoFlags, DidCapture} from './ReactFiberFlags';
 import {
   isSuspenseInstancePending,
@@ -58,7 +68,75 @@ export type SuspenseListRenderState = {
   treeForkCount: number,
 };
 
-export type RetryQueue = Set<Wakeable>;
+// A suspended child can be unblocked by a wakeable settling or by a store
+// write (e.g. selecting a different resource). At commit we attach listeners
+// to the wakeables and subscribe to the stores. Only the store set is
+// retained to unsubscribe on a subsequent attempt, reveal, or deletion.
+export type RetryQueue = {
+  wakeables: Set<Wakeable> | null,
+  storeReads: Set<ReactStore<any, any>> | null,
+};
+
+export function getRetryQueue(fiber: Fiber): RetryQueue | null {
+  if (fiber.tag === OffscreenComponent) {
+    const queue: OffscreenQueue | null = fiber.updateQueue as any;
+    return queue === null ? null : queue.retryQueue;
+  }
+  return fiber.updateQueue as any;
+}
+
+export function setRetryQueue(
+  fiber: Fiber,
+  retryQueue: RetryQueue | null,
+): void {
+  if (fiber.tag === OffscreenComponent) {
+    const queue: OffscreenQueue | null = fiber.updateQueue as any;
+    if (queue === null) {
+      if (retryQueue !== null) {
+        fiber.updateQueue = {
+          transitions: null,
+          markerInstances: null,
+          retryQueue,
+        };
+      }
+    } else if (
+      enableStore &&
+      fiber.alternate !== null &&
+      queue === fiber.alternate.updateQueue
+    ) {
+      // The current tree still owns the previous retry subscriptions.
+      fiber.updateQueue = {
+        transitions: queue.transitions,
+        markerInstances: queue.markerInstances,
+        retryQueue,
+      };
+    } else {
+      queue.retryQueue = retryQueue;
+    }
+  } else {
+    fiber.updateQueue = retryQueue;
+  }
+}
+
+export function getOrCreateRetryWakeables(fiber: Fiber): Set<Wakeable> {
+  let wakeables = getRetryWakeables(getRetryQueue(fiber));
+  if (wakeables === null) {
+    wakeables = new Set();
+    setRetryQueue(
+      fiber,
+      enableStore ? {wakeables, storeReads: null} : (wakeables as any),
+    );
+  }
+  return wakeables;
+}
+
+// With stores disabled the update queue is the wakeable set itself.
+export function getRetryWakeables(
+  queue: RetryQueue | null,
+): Set<Wakeable> | null {
+  if (enableStore && queue !== null) return queue.wakeables;
+  return queue as any;
+}
 
 export function findFirstSuspended(row: Fiber): null | Fiber {
   let node = row;

@@ -59,7 +59,12 @@ import {
   enableDefaultTransitionIndicator,
   enableStore,
 } from 'shared/ReactFeatureFlags';
-import {commitStoreReads} from './ReactFiberStore';
+import {
+  getRetryQueue,
+  setRetryQueue,
+  getRetryWakeables,
+} from './ReactFiberSuspenseComponent';
+import {commitStoreReads, commitRetryStoreReads} from './ReactFiberStore';
 import {
   FunctionComponent,
   ForwardRef,
@@ -1709,6 +1714,7 @@ function commitDeletionEffectsOnFiber(
       break;
     }
     case OffscreenComponent: {
+      if (enableStore) commitRetryStoreReads(deletedFiber, null);
       // If this offscreen component is hidden, we already unmounted it. Before
       // deleting the children, track that it's already unmounted so that we
       // don't attempt to unmount the effects again.
@@ -1758,6 +1764,10 @@ function commitDeletionEffectsOnFiber(
       );
       break;
     }
+    case SuspenseComponent:
+    case SuspenseListComponent:
+      if (enableStore) commitRetryStoreReads(deletedFiber, null);
+    // Fallthrough
     default: {
       recursivelyTraverseDeletionEffects(
         finishedRoot,
@@ -1798,7 +1808,8 @@ function commitSuspenseCallback(finishedWork: Fiber) {
   if (enableSuspenseCallback && newState !== null) {
     const suspenseCallback = finishedWork.memoizedProps.suspenseCallback;
     if (typeof suspenseCallback === 'function') {
-      const retryQueue: RetryQueue | null = finishedWork.updateQueue as any;
+      const queue: RetryQueue | null = finishedWork.updateQueue as any;
+      const retryQueue = getRetryWakeables(queue);
       if (retryQueue !== null) {
         suspenseCallback(new Set(retryQueue));
       }
@@ -1911,9 +1922,31 @@ function getRetryCache(finishedWork: Fiber) {
   }
 }
 
+function commitSuspenseRetryQueue(
+  current: Fiber | null,
+  finishedWork: Fiber,
+  suspended: boolean,
+) {
+  const queue = getRetryQueue(finishedWork);
+  const wakeables = getRetryWakeables(queue);
+  if (enableStore && suspended && queue !== null && queue.storeReads !== null) {
+    if (wakeables !== null) {
+      // A list may share the queue of a suspended row.
+      setRetryQueue(finishedWork, {
+        wakeables: null,
+        storeReads: queue.storeReads,
+      });
+    }
+  } else if (queue !== null) {
+    setRetryQueue(finishedWork, null);
+  }
+  if (enableStore) commitRetryStoreReads(current, finishedWork);
+  if (wakeables !== null) attachSuspenseRetryListeners(finishedWork, wakeables);
+}
+
 function attachSuspenseRetryListeners(
   finishedWork: Fiber,
-  wakeables: RetryQueue,
+  wakeables: Set<Wakeable>,
 ) {
   // If this boundary just timed out, then it will have a set of wakeables.
   // For each wakeable, attach a listener so that when it resolves, React
@@ -2428,11 +2461,7 @@ function commitMutationEffectsOnFiber(
       recursivelyTraverseMutationEffects(root, finishedWork, lanes);
       commitReconciliationEffects(finishedWork, lanes);
       if (flags & Update) {
-        const retryQueue: RetryQueue | null = finishedWork.updateQueue as any;
-        if (retryQueue !== null) {
-          finishedWork.updateQueue = null;
-          attachSuspenseRetryListeners(finishedWork, retryQueue);
-        }
+        commitSuspenseRetryQueue(current, finishedWork, false);
       }
       break;
     }
@@ -2480,11 +2509,11 @@ function commitMutationEffectsOnFiber(
         } catch (error) {
           captureCommitPhaseError(finishedWork, finishedWork.return, error);
         }
-        const retryQueue: RetryQueue | null = finishedWork.updateQueue as any;
-        if (retryQueue !== null) {
-          finishedWork.updateQueue = null;
-          attachSuspenseRetryListeners(finishedWork, retryQueue);
-        }
+        commitSuspenseRetryQueue(
+          current,
+          finishedWork,
+          finishedWork.memoizedState !== null,
+        );
       }
       break;
     }
@@ -2606,15 +2635,7 @@ function commitMutationEffectsOnFiber(
 
       // TODO: Move to passive phase
       if (flags & Update) {
-        const offscreenQueue: OffscreenQueue | null =
-          finishedWork.updateQueue as any;
-        if (offscreenQueue !== null) {
-          const retryQueue = offscreenQueue.retryQueue;
-          if (retryQueue !== null) {
-            offscreenQueue.retryQueue = null;
-            attachSuspenseRetryListeners(finishedWork, retryQueue);
-          }
-        }
+        commitSuspenseRetryQueue(current, finishedWork, isHidden);
       }
       break;
     }
@@ -2623,12 +2644,11 @@ function commitMutationEffectsOnFiber(
       commitReconciliationEffects(finishedWork, lanes);
 
       if (flags & Update) {
-        const retryQueue: Set<Wakeable> | null =
-          finishedWork.updateQueue as any;
-        if (retryQueue !== null) {
-          finishedWork.updateQueue = null;
-          attachSuspenseRetryListeners(finishedWork, retryQueue);
-        }
+        commitSuspenseRetryQueue(
+          current,
+          finishedWork,
+          (flags & DidCapture) !== NoFlags,
+        );
       }
       break;
     }

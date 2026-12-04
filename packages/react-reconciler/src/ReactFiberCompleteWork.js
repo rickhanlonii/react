@@ -41,7 +41,12 @@ import {
   enableViewTransition,
   enableViewTransitionParentEnterExit,
   enableSuspenseyImages,
+  enableStore,
 } from 'shared/ReactFeatureFlags';
+import {
+  getRetryStoreReads,
+  collectStoreReadsOfSuspendedTree,
+} from './ReactFiberStore';
 
 import {now} from './Scheduler';
 
@@ -139,7 +144,7 @@ import {
   setDefaultShallowSuspenseListContext,
 } from './ReactFiberSuspenseContext';
 import {popHiddenContext} from './ReactFiberHiddenContext';
-import {findFirstSuspended} from './ReactFiberSuspenseComponent';
+import {setRetryQueue, findFirstSuspended} from './ReactFiberSuspenseComponent';
 import {
   isContextProvider as isLegacyContextProvider,
   popContext as popLegacyContext,
@@ -621,13 +626,31 @@ function preloadResourceAndSuspendIfNeeded(
   }
 }
 
+function getRetryQueueForList(
+  list: Fiber,
+  suspended: Fiber,
+): RetryQueue | null {
+  const queue: RetryQueue | null = suspended.updateQueue as any;
+  if (enableStore) {
+    // The row itself can read a store above its Suspense boundary. If the
+    // list drops the row, only the list can subscribe to those reads.
+    const stores = collectStoreReadsOfSuspendedTree(suspended, list, null);
+    if (stores !== null) {
+      return {
+        wakeables: queue === null ? null : queue.wakeables,
+        storeReads: stores,
+      };
+    }
+  }
+  return queue;
+}
+
 function scheduleRetryEffect(
   workInProgress: Fiber,
   retryQueue: RetryQueue | null,
 ) {
-  const wakeables = retryQueue;
-  if (wakeables !== null) {
-    // Schedule an effect to attach a retry listener to the promise.
+  if (retryQueue !== null) {
+    // Schedule an effect to commit the retry queue.
     // TODO: Move to passive phase
     workInProgress.flags |= Update;
   }
@@ -1676,6 +1699,12 @@ function completeWork(
     case SuspenseListComponent: {
       popSuspenseListContext(workInProgress);
 
+      // A list that reveals its rows may have no new wakeables to schedule
+      // a retry effect. Commit still needs to release its store subscriptions.
+      if (enableStore && getRetryStoreReads(current) !== null) {
+        workInProgress.flags |= Update;
+      }
+
       const renderState: null | SuspenseListRenderState =
         workInProgress.memoizedState;
 
@@ -1740,8 +1769,10 @@ function completeWork(
                 // We might bail out of the loop before finding any but that
                 // doesn't matter since that means that the other boundaries that
                 // we did find already has their listeners attached.
-                const retryQueue: RetryQueue | null =
-                  suspended.updateQueue as any;
+                const retryQueue = getRetryQueueForList(
+                  workInProgress,
+                  suspended,
+                );
                 workInProgress.updateQueue = retryQueue;
                 scheduleRetryEffect(workInProgress, retryQueue);
 
@@ -1805,7 +1836,7 @@ function completeWork(
 
             // Ensure we transfer the update queue to the parent so that it doesn't
             // get lost if this row ends up dropped during a second pass.
-            const retryQueue: RetryQueue | null = suspended.updateQueue as any;
+            const retryQueue = getRetryQueueForList(workInProgress, suspended);
             workInProgress.updateQueue = retryQueue;
             scheduleRetryEffect(workInProgress, retryQueue);
 
@@ -1979,6 +2010,11 @@ function completeWork(
           // Also don't bubble if the tree suspended
           (workInProgress.flags & DidCapture) === NoLanes
         ) {
+          if (enableStore && getRetryStoreReads(current) !== null) {
+            // The hidden prerender finished. Its children can now subscribe.
+            setRetryQueue(workInProgress, null);
+            workInProgress.flags |= Update;
+          }
           bubbleProperties(workInProgress);
           // Check if there was an insertion or update in the hidden subtree.
           // If so, we need to hide those nodes in the commit phase, so
