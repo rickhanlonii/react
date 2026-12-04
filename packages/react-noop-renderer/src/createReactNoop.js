@@ -377,7 +377,7 @@ function createReactNoop(
       return (commit: () => void) => {
         state.commit = commit;
         const cancelCommit = () => {
-          state.commit = null;
+          state.commit = () => {};
         };
         return cancelCommit;
       };
