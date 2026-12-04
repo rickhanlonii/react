@@ -816,6 +816,15 @@ describe('ReactDOMServer', () => {
     }).not.toThrow();
   });
 
+  // @gate enableStore
+  it('can update a store in Node after importing react-dom/client', () => {
+    expect(typeof window).toBe('undefined');
+    require('react-dom/client');
+    const store = React.unstable_createStore(0);
+    store.update(1);
+    expect(store._transition).toBe(1);
+  });
+
   it('includes a useful stack in warnings', () => {
     function A() {
       return null;
