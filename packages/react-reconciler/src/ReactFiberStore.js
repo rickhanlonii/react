@@ -8,6 +8,7 @@
  */
 
 import type {ReactStore} from 'shared/ReactTypes';
+import type {RetryQueue} from './ReactFiberSuspenseComponent';
 import type {Fiber, FiberRoot} from './ReactInternalTypes';
 import type {Lanes} from './ReactFiberLane';
 
@@ -278,6 +279,30 @@ function unsubscribeStore(store: ReactStore<any, any>, fiber: Fiber): void {
   }
 }
 
+export function getRetryStoreReads(
+  fiber: Fiber | null,
+): Set<ReactStore<any, any>> | null {
+  const queue: RetryQueue | null =
+    fiber === null ? null : (fiber.updateQueue as any);
+  return queue === null ? null : queue.storeReads;
+}
+
+export function commitRetryStoreReads(
+  current: Fiber | null,
+  finished: Fiber | null,
+): void {
+  if (!didReadStores) return;
+  const prev = getRetryStoreReads(current);
+  const next = getRetryStoreReads(finished);
+  if (prev === next) return;
+  if (prev !== null && current !== null) {
+    prev.forEach(store => unsubscribeStore(store, current));
+  }
+  if (next !== null && finished !== null) {
+    next.forEach(store => getReaders(store).add(finished));
+  }
+}
+
 export function commitStoreReads(
   current: Fiber | null,
   finished: Fiber | null,
@@ -304,6 +329,46 @@ export function commitStoreReads(
       if (root !== null) scheduleUpdateOnFiber(root, finished, SyncLane);
     }
   }
+}
+
+export function mergeStoreReads(
+  target: Set<ReactStore<any, any>>,
+  reads: Set<ReactStore<any, any>>,
+): void {
+  reads.forEach(store => target.add(store));
+}
+
+// Called when a component suspends. The primary children of the Suspense
+// boundary are thrown away if the boundary shows its fallback, so they won't
+// subscribe to the stores they read. Collect the stores read by the component
+// that suspended and the components above it, up to the boundary: those are
+// the reads that can change what it renders. A store update then retries the
+// boundary, like an update to a context they read.
+export function collectStoreReadsOfSuspendedTree(
+  sourceFiber: Fiber | null,
+  boundary: Fiber,
+  stores: Set<ReactStore<any, any>> | null,
+): Set<ReactStore<any, any>> | null {
+  if (!didReadStores) return stores;
+  let fiber: Fiber | null = sourceFiber;
+  while (fiber !== null && fiber !== boundary) {
+    const queue: any = fiber.updateQueue;
+    if (queue !== null && queue.storeReads != null) {
+      if (stores === null) stores = new Set();
+      const reads: Array<any> | Set<ReactStore<any, any>> = queue.storeReads;
+      if (Array.isArray(reads)) {
+        for (let i = 0; i < reads.length; i += 2) {
+          stores.add(reads[i]);
+        }
+      } else {
+        // If a fallback suspends, its primary children may have read a store
+        // that can unblock them before the fallback finishes loading.
+        mergeStoreReads(stores, reads);
+      }
+    }
+    fiber = fiber.return;
+  }
+  return stores;
 }
 
 export function commitStores(root: FiberRoot): void {
