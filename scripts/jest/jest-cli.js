@@ -47,7 +47,14 @@ const argv = yargs
       requiresArg: true,
       type: 'string',
       default: 'experimental',
-      choices: ['experimental', 'stable', 'www-classic', 'www-modern', 'xplat'],
+      choices: [
+        'experimental',
+        'stable',
+        'research',
+        'www-classic',
+        'www-modern',
+        'xplat',
+      ],
     },
     env: {
       alias: 'e',
@@ -70,7 +77,7 @@ const argv = yargs
     },
     variant: {
       alias: 'v',
-      describe: 'Run with www variant set to true.',
+      describe: 'Run with the feature flag variant set to true.',
       requiresArg: false,
       type: 'boolean',
     },
@@ -138,7 +145,9 @@ function isXplatConfig() {
 
 function isOSSConfig() {
   return (
-    argv.releaseChannel === 'stable' || argv.releaseChannel === 'experimental'
+    argv.releaseChannel === 'stable' ||
+    argv.releaseChannel === 'experimental' ||
+    argv.releaseChannel === 'research'
   );
 }
 
@@ -207,9 +216,9 @@ function validateOptions() {
       argv.variant = true;
     }
   } else {
-    if (argv.variant) {
+    if (argv.variant && argv.releaseChannel !== 'research') {
       logError(
-        'Variant is only supported for the www release channels. Update these options to continue.'
+        'Variant is only supported for www, xplat and research. Update these options to continue.'
       );
       success = false;
     }
@@ -335,9 +344,11 @@ function getCommandArgs() {
 function getEnvars() {
   const envars = {
     NODE_ENV: argv.env || 'development',
-    RELEASE_CHANNEL: argv.releaseChannel.match(/modern|experimental/)
-      ? 'experimental'
-      : 'stable',
+    RELEASE_CHANNEL: isOSSConfig()
+      ? argv.releaseChannel
+      : argv.releaseChannel === 'www-modern'
+        ? 'experimental'
+        : 'stable',
 
     // Pass this flag through to the config environment
     // so the base config can conditionally load the console setup file.

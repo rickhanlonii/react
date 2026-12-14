@@ -32,3 +32,14 @@ it('uses stable defaults except for flags supplied by the research host', () => 
     global.__EXPERIMENTAL__ = experimental;
   }
 });
+
+if (gate(flags => flags.research)) {
+  it('selects experimental entry points independently of feature flags', () => {
+    expect(gate(flags => flags.channel)).toBe('research');
+    expect(require('react').unstable_getCacheForType).toEqual(
+      expect.any(Function),
+    );
+    expect(gate(flags => flags.enableLegacyCache)).toBe(false);
+    expect(gate(flags => flags.enableAlwaysYieldScheduler)).toBe(false);
+  });
+}

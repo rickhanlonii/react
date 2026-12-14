@@ -7,7 +7,7 @@ const baseConfig = require('./config.base');
 process.env.IS_BUILD = true;
 
 const NODE_MODULES_DIR =
-  process.env.RELEASE_CHANNEL === 'stable' ? 'oss-stable' : 'oss-experimental';
+  'oss-' + (process.env.RELEASE_CHANNEL || 'experimental');
 
 // Find all folders in packages/* with package.json
 const packagesRoot = join(__dirname, '..', '..', 'packages');

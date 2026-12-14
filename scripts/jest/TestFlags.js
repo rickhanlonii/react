@@ -39,6 +39,7 @@ const environmentFlags = {
   // TODO: Should "experimental" also imply "modern"? Maybe we should
   // always compare to the channel?
   experimental: __EXPERIMENTAL__,
+  research: process.env.RELEASE_CHANNEL === 'research',
   // Similarly, should stable imply "classic"?
   stable: !__EXPERIMENTAL__,
 
@@ -65,9 +66,11 @@ function getTestFlags() {
     ? __EXPERIMENTAL__
       ? 'modern'
       : 'classic'
-    : __EXPERIMENTAL__
-      ? 'experimental'
-      : 'stable';
+    : environmentFlags.research
+      ? 'research'
+      : __EXPERIMENTAL__
+        ? 'experimental'
+        : 'stable';
 
   // Return a proxy so we can throw if you attempt to access a flag that
   // doesn't exist.
@@ -81,8 +84,9 @@ function getTestFlags() {
       fb: www || xplat,
 
       // These aren't flags, just a useful aliases for tests.
+      // Research exports unstable_getCacheForType even with legacy cache seeding off.
       enableGetCacheForType: __EXPERIMENTAL__ || www || xplat,
-      enableSuspenseList: releaseChannel === 'experimental' || www || xplat,
+      enableSuspenseList: __EXPERIMENTAL__ || www || xplat,
       enableLegacyHidden: www,
       // TODO: Suspending the work loop during the render phase is currently
       // not compatible with sibling prerendering. We will add this optimization

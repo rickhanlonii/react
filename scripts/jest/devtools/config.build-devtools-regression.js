@@ -3,7 +3,7 @@
 const semver = require('semver');
 
 const NODE_MODULES_DIR =
-  process.env.RELEASE_CHANNEL === 'stable' ? 'oss-stable' : 'oss-experimental';
+  'oss-' + (process.env.RELEASE_CHANNEL || 'experimental');
 
 const REACT_VERSION = process.env.REACT_VERSION;
 

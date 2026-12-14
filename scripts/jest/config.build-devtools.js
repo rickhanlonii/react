@@ -6,7 +6,7 @@ const baseConfig = require('./config.base');
 const devtoolsRegressionConfig = require('./devtools/config.build-devtools-regression');
 
 const NODE_MODULES_DIR =
-  process.env.RELEASE_CHANNEL === 'stable' ? 'oss-stable' : 'oss-experimental';
+  'oss-' + (process.env.RELEASE_CHANNEL || 'experimental');
 
 // Find all folders in packages/* with package.json
 const packagesRoot = join(__dirname, '..', '..', 'packages');
