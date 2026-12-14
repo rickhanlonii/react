@@ -550,6 +550,12 @@ function getPlugins(
 }
 
 function shouldSkipBundle(bundle, bundleType) {
+  if (
+    RELEASE_CHANNEL === 'research' &&
+    (bundleType.startsWith('FB_WWW_') || bundleType.startsWith('RN_'))
+  ) {
+    return true;
+  }
   const shouldSkipBundleType = bundle.bundleTypes.indexOf(bundleType) === -1;
   if (shouldSkipBundleType) {
     return true;
@@ -623,7 +629,9 @@ function resolveEntryFork(resolvedEntry, isFBBundle, isDev) {
   }
   const resolvedForkedEntry = resolvedEntry.replace(
     '.js',
-    __EXPERIMENTAL__ ? '.experimental.js' : '.stable.js'
+    __EXPERIMENTAL__ || RELEASE_CHANNEL === 'research'
+      ? '.experimental.js'
+      : '.stable.js'
   );
   const devForkedEntry = resolvedForkedEntry.replace('.js', '.development.js');
   if (isDev && fs.existsSync(devForkedEntry)) {
@@ -656,6 +664,9 @@ async function createBundle(bundle, bundleType) {
 
   const deps = Modules.getDependencies(bundleType, bundle.entry);
   externals = externals.concat(deps);
+  if (RELEASE_CHANNEL === 'research') {
+    externals.push('ReactResearchFeatureFlags');
+  }
 
   const importSideEffects = Modules.getImportSideEffects();
   const pureExternalModules = Object.keys(importSideEffects).filter(
@@ -899,7 +910,9 @@ async function buildEverything() {
   }
   writeShardTimings(shardTimings);
 
-  await Packaging.copyAllShims();
+  if (RELEASE_CHANNEL !== 'research') {
+    await Packaging.copyAllShims();
+  }
   await Packaging.prepareNpmPackages();
 
   if (syncFBSourcePath) {
@@ -909,7 +922,7 @@ async function buildEverything() {
   }
 
   console.log(Stats.printResults());
-  if (!forcePrettyOutput) {
+  if (!forcePrettyOutput && RELEASE_CHANNEL !== 'research') {
     Stats.saveResults();
   }
 }

@@ -20,6 +20,7 @@ const importSideEffects = Object.freeze({
   'react-dom': HAS_NO_SIDE_EFFECTS_ON_IMPORT,
   'react-native/react-private-interface': HAS_NO_SIDE_EFFECTS_ON_IMPORT,
   url: HAS_NO_SIDE_EFFECTS_ON_IMPORT,
+  ReactResearchFeatureFlags: HAS_NO_SIDE_EFFECTS_ON_IMPORT,
   ReactNativeInternalFeatureFlags: HAS_NO_SIDE_EFFECTS_ON_IMPORT,
   'webpack-sources/lib/helpers/createMappingsSerializer.js':
     HAS_NO_SIDE_EFFECTS_ON_IMPORT,

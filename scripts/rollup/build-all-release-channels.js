@@ -18,8 +18,7 @@ const {
 const yargs = require('yargs');
 const Bundles = require('./bundles');
 
-// Runs the build script for both stable and experimental release channels,
-// by configuring an environment variable.
+// Build stable and experimental by default. Research is opt-in.
 
 const sha = String(spawnSync('git', ['rev-parse', 'HEAD']).stdout).slice(0, 8);
 
@@ -59,7 +58,7 @@ const argv = yargs.wrap(yargs.terminalWidth()).options({
     describe: 'Build the given release channel.',
     requiresArg: true,
     type: 'string',
-    choices: ['experimental', 'stable'],
+    choices: ['experimental', 'stable', 'research'],
   },
   index: {
     alias: 'i',
@@ -109,7 +108,14 @@ const argv = yargs.wrap(yargs.terminalWidth()).options({
 }).argv;
 
 async function main() {
-  if (argv.ci === true) {
+  if (argv.releaseChannel === 'research') {
+    buildForChannel(
+      'research',
+      argv.ci ? argv.total : '',
+      argv.ci ? argv.index : ''
+    );
+    processPrereleasePackages('./build', 'research');
+  } else if (argv.ci === true) {
     buildForChannel(argv.releaseChannel, argv.total, argv.index);
     switch (argv.releaseChannel) {
       case 'stable': {
@@ -301,10 +307,11 @@ function processStable(buildDir) {
   }
 }
 
-function processExperimental(buildDir, version) {
+function processPrereleasePackages(buildDir, channel) {
+  const outputDir = buildDir + '/oss-' + channel;
+  const suffix = '-' + channel + '-' + sha + '-' + dateString;
   if (fs.existsSync(buildDir + '/node_modules')) {
-    const defaultVersionIfNotFound =
-      '0.0.0' + '-experimental-' + sha + '-' + dateString;
+    const defaultVersionIfNotFound = '0.0.0' + suffix;
     const versionsMap = new Map();
     for (const moduleName in stablePackages) {
       versionsMap.set(moduleName, defaultVersionIfNotFound);
@@ -318,15 +325,19 @@ function processExperimental(buildDir, version) {
       defaultVersionIfNotFound,
       true
     );
-    fs.renameSync(buildDir + '/node_modules', buildDir + '/oss-experimental');
+    fs.renameSync(buildDir + '/node_modules', outputDir);
     updatePlaceholderReactVersionInCompiledArtifacts(
-      buildDir + '/oss-experimental',
+      outputDir,
       // TODO: The npm version for experimental releases does not include the
       // React version, but the runtime version does so that DevTools can do
       // feature detection. Decide what to do about this later.
-      ReactVersion + '-experimental-' + sha + '-' + dateString
+      ReactVersion + suffix
     );
   }
+}
+
+function processExperimental(buildDir) {
+  processPrereleasePackages(buildDir, 'experimental');
 
   if (fs.existsSync(buildDir + '/facebook-www')) {
     for (const fileName of fs.readdirSync(buildDir + '/facebook-www')) {

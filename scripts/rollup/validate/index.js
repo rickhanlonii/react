@@ -48,6 +48,7 @@ function getFormat(filepath) {
   }
   if (
     filepath.includes('oss-experimental') ||
+    filepath.includes('oss-research') ||
     filepath.includes('oss-stable')
   ) {
     // If a file in one of the open source channels doesn't match an earlier,

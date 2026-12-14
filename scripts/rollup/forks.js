@@ -179,6 +179,9 @@ const forks = Object.freeze({
           case RN_FB_PROFILING:
             return './packages/shared/forks/ReactFeatureFlags.native-fb.js';
         }
+        if (RELEASE_CHANNEL === 'research') {
+          return './packages/shared/forks/ReactFeatureFlags.research.js';
+        }
     }
     return null;
   },
