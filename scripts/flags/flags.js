@@ -47,6 +47,7 @@ const argv = yargs
         'rn-fb',
         'rn-next',
         'canary',
+        'research',
         'next',
         'experimental',
         null,
@@ -67,6 +68,7 @@ const argv = yargs
         'rn-fb',
         'rn-next',
         'canary',
+        'research',
         'next',
         'experimental',
       ],
@@ -147,17 +149,18 @@ function getReactNativeFeatureFlagsMajor() {
   return m.exports;
 }
 
-// The RN and www Feature flag files import files that don't exist.
+// These forks depend on modules provided by the host.
 // Mock the imports with the dynamic flag values.
-function mockDynamicallyFeatureFlags() {
-  // Mock the ReactNativeInternalFeatureFlags and ReactFeatureFlags modules
+function mockDynamicallyFeatureFlags(dynamicResearchFlags) {
   const DynamicFeatureFlagsWWW = require('../../packages/shared/forks/ReactFeatureFlags.www-dynamic.js');
   const DynamicFeatureFlagsNative = require('../../packages/shared/forks/ReactFeatureFlags.native-fb-dynamic.js');
 
   const originalLoad = Module._load;
 
   Module._load = function (request, parent) {
-    if (request === 'ReactNativeInternalFeatureFlags') {
+    if (request === 'ReactResearchFeatureFlags') {
+      return dynamicResearchFlags;
+    } else if (request === 'ReactNativeInternalFeatureFlags') {
       return DynamicFeatureFlagsNative;
     } else if (request === 'ReactFeatureFlags') {
       return DynamicFeatureFlagsWWW;
@@ -173,8 +176,10 @@ global.__DEV__ = 'dev';
 global.__EXPERIMENTAL__ = 'experimental';
 
 // Load all the feature flag files.
-mockDynamicallyFeatureFlags();
+const dynamicResearchFlags = require('../../packages/shared/forks/ReactFeatureFlags.research-dynamic.js');
+mockDynamicallyFeatureFlags(dynamicResearchFlags);
 const ReactFeatureFlags = require('../../packages/shared/ReactFeatureFlags.js');
+const ReactFeatureFlagsResearch = require('../../packages/shared/forks/ReactFeatureFlags.research.js');
 const ReactFeatureFlagsWWW = require('../../packages/shared/forks/ReactFeatureFlags.www.js');
 const ReactFeatureFlagsNativeFB = require('../../packages/shared/forks/ReactFeatureFlags.native-fb.js');
 const ReactFeatureFlagsMajor = getReactFeatureFlagsMajor();
@@ -183,6 +188,7 @@ const ReactNativeFeatureFlagsMajor = getReactNativeFeatureFlagsMajor();
 const allFlagsUniqueFlags = Array.from(
   new Set([
     ...Object.keys(ReactFeatureFlags),
+    ...Object.keys(ReactFeatureFlagsResearch),
     ...Object.keys(ReactFeatureFlagsWWW),
     ...Object.keys(ReactFeatureFlagsNativeFB),
   ])
@@ -207,7 +213,17 @@ function getNextMajorFlagValue(flag) {
 }
 
 function getOSSCanaryFlagValue(flag) {
-  const value = ReactFeatureFlags[flag];
+  return formatStableFlag(ReactFeatureFlags[flag], flag);
+}
+
+function getResearchFlagValue(flag) {
+  if (Object.prototype.hasOwnProperty.call(dynamicResearchFlags, flag)) {
+    return '🧪';
+  }
+  return formatStableFlag(ReactFeatureFlagsResearch[flag], flag);
+}
+
+function formatStableFlag(value, flag) {
   if (value === true) {
     return '✅';
   } else if (
@@ -372,6 +388,8 @@ function argToHeader(arg) {
       return 'RN FB';
     case 'rn-next':
       return 'RN Next Major';
+    case 'research':
+      return 'OSS Research';
     case 'canary':
       return 'OSS Canary';
     case 'next':
@@ -386,6 +404,7 @@ function argToHeader(arg) {
 const FLAG_CONFIG = {
   'OSS Next Major': getNextMajorFlagValue,
   'OSS Canary': getOSSCanaryFlagValue,
+  'OSS Research': getResearchFlagValue,
   'OSS Experimental': getOSSExperimentalFlagValue,
   'WWW Classic': getWWWClassicFlagValue,
   'WWW Modern': getWWWModernFlagValue,
@@ -400,6 +419,7 @@ const INTERNAL_VARIANTS = ['WWW Classic', 'WWW Modern', 'RN FB'];
 const OSS_VARIANTS = [
   'OSS Next Major',
   'OSS Canary',
+  'OSS Research',
   'OSS Experimental',
   'RN OSS',
   'RN Next Major',

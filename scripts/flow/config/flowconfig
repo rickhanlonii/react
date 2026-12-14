@@ -36,6 +36,7 @@ react.custom_jsx_typing=true
 # Use the test implementations to type flags supplied by the host.
 module.name_mapper='^ReactFeatureFlags$' -> 'shared/forks/ReactFeatureFlags.www-dynamic'
 module.name_mapper='^ReactNativeInternalFeatureFlags$' -> 'shared/forks/ReactFeatureFlags.native-fb-dynamic'
+module.name_mapper='^ReactResearchFeatureFlags$' -> 'shared/forks/ReactFeatureFlags.research-dynamic'
 
 # Substituted by createFlowConfig.js:
 %REACT_RENDERER_FLOW_OPTIONS%
